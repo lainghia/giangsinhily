@@ -62,7 +62,7 @@ function album(){
  show(heading('Những khoảnh khắc của chúng mình','Bảo tàng tình yêu')+'<div class="line">'+C.photos.filter(p=>p.real).map((p,i)=>`<button class="pol" onclick="photo(${i})">${pic(p.src,p.real?'real-photo':'')}${p.title}</button>`).join('')+'</div><p class="fine">Sáu khoảnh khắc anh muốn giữ mãi.</p>'+btn('Mở album','photo(0)')+btn('Những cuộc hẹn trong mơ','photo(6)')+(C.video?'<video controls playsinline src="'+C.video+'"></video>':''),'Ký một lời hẹn')
 }
 function photo(i){
- let a=C.photos;i=(i+a.length)%a.length;let p=a[i];noise(.4)
+ if(i>=0&&i<6)collectPhoto(i);let a=C.photos;i=(i+a.length)%a.length;let p=a[i];noise(.4)
  pop(`<button class="pol large" onclick="flip(this)"><span>${pic(p.src,p.real?'real-photo':'')}${p.title}<br>${p.date||''}</span><span hidden>${p.note}</span></button><p class="fine">Chạm để lật · Vuốt để chuyển ảnh</p>${btn('←','photo('+(i-1)+')')} ${i+1} / ${a.length} ${btn('→','photo('+(i+1)+')')}`)
  let el=$('.large'),x;
  if(p.src.endsWith('/0.webp')){el.insertAdjacentHTML('beforeend','<i id="bite" aria-label="Bánh dâu"></i>');$('#bite').onclick=e=>{e.stopPropagation();e.target.classList.add('bit');noise();tone(520)}}
@@ -107,3 +107,4 @@ async function downloadCard(i){
  if(!modal.open)pop(pic(a.href)+'<p>Nếu máy chưa tải, em nhấn giữ ảnh để lưu nhé.</p>');else $('section').insertAdjacentHTML('beforeend',pic(a.href))
  }catch{if(modal.open)modal.close();toast('Trình duyệt chặn xuất ảnh. Em thử mở bằng Safari hoặc Chrome nhé.')}
 }
+

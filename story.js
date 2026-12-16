@@ -1,5 +1,5 @@
 const main=$('main'),modal=$('dialog'),C=config,A=C.sender,B=C.recipient,date=C.start.split('-').reverse().join('.'),bg=n=>'images/backgrounds/'+n+'.webp',deco=n=>'images/decorations/'+n+'.webp',ch=n=>'images/characters/'+n+'.webp',pic=(src,cl='')=>`<img class="${cl}" alt="" draggable="false" src="${src}">`,obj=(n,cl='obj')=>pic(deco(n),cl),btn=(s,f,k='')=>`<button class="btn ${k}" onclick="${f}">${s}</button>`,yes=(s,f)=>btn(s,f,'yes'),heroName=`<strong onclick="rain('Anh yêu em')">${B}</strong>`
-const titles=['Chỉ dành cho em','Mật mã trái tim','Vũ trụ của anh','Đồng hồ tình yêu','Về phía anh','111 điều anh thích','Máy đo độ yêu','Gắp một cuộc hẹn','Album hai đứa','Hợp đồng yêu','Khi em cần anh','Nhà của hai đứa','Điều ước','Thư gửi em','Lời chào','Món quà cuối']
+const titles=['Lạc vào thế giới của chúng mình','Mật mã trái tim','Vũ trụ của anh','Đồng hồ tình yêu','Về phía anh','111 điều anh thích','Máy đo độ yêu','Gắp một cuộc hẹn','Album hai đứa','Hợp đồng yêu','Khi em cần anh','Nhà của hai đứa','Điều ước','Thư gửi em','Lời chào','Món quà cuối']
 const key='hoai-love-26'
 let state={read:[],won:[],page:0},tt,clicks=0,clicked=0
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
@@ -8,7 +8,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast(
 function toast(s,d=3100){clearTimeout(tt);$('aside').textContent=s;tt=setTimeout(()=>$('aside').textContent='',d)}
 function pop(html){$('section').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
-function animal(n=1){return `<button class="animal ${n===2?'bunny':'bear'}" aria-label="${n===2?'Thỏ Hoài':'Gấu Nghĩa'}" onclick="pet(this,event)">${pic(ch(n))}<i></i></button>`}
+function animal(n=1){return `<button class="animal ${n===2?'bunny':'bear'}" aria-label="${n===2?'Thỏ Hoài':'Gấu Nghĩa'}" onclick="pet(this,event)">${pic(ch(n))}${outfit(n)}<i></i></button>`}
 const pair=(hug=false)=>`<span class="pair ${hug?'hug':''}">${animal()}${animal(2)}</span>`
 function pet(el,e){
  let bun=el.classList.contains('bunny'),special=e.target.tagName==='I',now=Date.now()
@@ -22,8 +22,8 @@ function pet(el,e){
 }
 document.addEventListener('touchstart',e=>{if(e.touches.length>1&&new Set(Array.from(e.touches,t=>t.target.closest('.animal')).filter(Boolean)).size>1){$('.pair')?.classList.add('hug');burst()}},{passive:true})
 function hello(){let h=new Date(Date.now()+25200000).getUTCHours();return h<5||h>=23?'Muộn rồi đó công chúa nhỏ, nhớ nghỉ ngơi nhé!':h<11?'Chào buổi sáng em bé của anh!':h<14?'Em đã ăn trưa chưa đấyyyy?':'Hôm nay của em thế nào rồi?'}
-function menu(){
- pop(`<h2>Nghĩa ♡ Hoài</h2><p>${hello()}</p>${state.page?yes('Đọc tiếp · '+titles[state.page],'go(state.page)'):''}<div class="menu">${titles.map((t,i)=>`<button onclick="go(${i})">${String(i+1).padStart(2,'0')} · ${t}</button>`).join('')}</div><p class="fine">${state.read.length} lời đã mở · ${state.won.length} phiếu hẹn</p>${btn('Xóa dữ liệu','resetData()')}${window.DeviceOrientationEvent?btn('Nghiêng bầu trời','tilt()'):''}`)
+function chapters(){
+ pop(`<h2>Nghĩa ♡ Hoài</h2><p>${hello()}</p>${state.page?yes('Đọc tiếp · '+titles[state.page],'resumeTrip()'):''}<div class="menu">${titles.map((t,i)=>`<button onclick="go(${i})">${String(i+1).padStart(2,'0')} · ${t}</button>`).join('')}</div><p class="fine">${state.read.length} lời đã mở · ${state.won.length} phiếu hẹn</p>${btn('Xóa dữ liệu','resetData()')}${window.DeviceOrientationEvent?btn('Nghiêng bầu trời','tilt()'):''}`)
 }
 async function tilt(){try{if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw 0;window.ondeviceorientation=e=>{if(!reduce)$('#sky').style.transform='scale(1.04) translateX('+Math.min(1,Math.max(-1,e.gamma/40))+'%)'};modal.close();toast('Nghiêng điện thoại thật nhẹ nhé!')}catch{modal.close();toast('Em vẫn có thể chạm vào bầu trời nhé.')}}
 function resetData(){pop('<p>Xóa tiến trình, phiếu hẹn, lời đã đọc và điều ước trên máy này?</p>'+btn('Giữ lại','modal.close()')+yes('Xóa và chơi lại','erase()'))}
@@ -31,7 +31,7 @@ function erase(){try{localStorage.removeItem(key)}catch{}location.reload()}
 function emergency(){pop('<h2>Em nhớ anh rồi đúng không?</h2>'+pair()+yes('Dạ nhớ nhiều lắm','missMe(1)')+btn('Nhớ một xíu thôi','missMe(0)'))}
 function missMe(m){pop((m?pair(true):'<h2>⚲</h2>Để anh xem một xíu là bao nhiêu nào…'+obj(2))+'<h2>'+(m?'Anh cũng nhớ em nhiều lắmmmm!':'Ơ, một xíu của em cũng to ghê ha!')+'</h2><p>'+pick(miss)+'</p>');play($('section .bear,section img'),[{transform:m?'translateX(-230px)':'scale(.1)'},{}],1100);ding()}
 const backs=[0,0,0,1,2,0,0,0,3,3,3,4,2,3,0,0]
-function go(i){
+function legacy(i){
  if(i<0||i>15)return
  modal.close();timers.forEach(clearTimeout);timers=[];motion=null;particles=[];sc=i;toast('',1)
  if(i>0)state.page=i;state.seen=true;save()
@@ -47,13 +47,13 @@ function go(i){
 function show(html,next='Đi tiếp cùng anh',cl=''){
  $('.starSecret')?.remove()
  if([0,2,12,14,15].includes(sc))document.body.insertAdjacentHTML('beforeend','<button aria-label="Sao nhỏ" class="starSecret" onclick="starNote()">✦</button>')
- let a=$('article');a.className=cl;a.innerHTML=html+(next?`<button class="next" onclick="go(${sc+1})">${next}　→</button>`:'')
+ let a=$('article');a.className=cl;a.innerHTML=html+(next?`<button class="next" onclick="go(${sc===1?16:sc+1})">${next}　→</button>`:'')
 }
 const heading=(s,small=titles[sc])=>`<div class="label">${small}</div><h1>${s}</h1>`
 let noCount=0
 function intro(){
  noCount=0
- show(`<h1>Chỉ dành cho em</h1><div class="stage">${animal(0)}<div class="speech">Ơ…</div></div><div class="label"><svg width="14" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="12" height="10" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 12v3"/></svg>Khu vực bảo mật cấp độ trái tim</div><div class="ask">Bạn có phải là ${heroName},<br>em bé đáng yêu nhất của Hiếu Nghĩa không?</div><div id="choices">${yes('<b>♥</b> Dạ đúng là emmmm!','accept()')}${btn('Không phải đâu','decline(this)')}</div>${returning&&state.page?'<button class="next" onclick="go(state.page)">Đọc tiếp từ lần trước　→</button>':''}`,'','hero')
+ show(`<h1>Lạc vào thế giới của chúng mình</h1><div class="stage">${animal(0)}<div class="speech">Ơ…</div></div><div class="label"><svg width="14" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="12" height="10" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 12v3"/></svg>Khu vực bảo mật cấp độ trái tim</div><div class="ask">Bạn có phải là ${heroName},<br>em bé đáng yêu nhất của Hiếu Nghĩa không?</div><div id="choices">${yes('<b>♥</b> Dạ đúng là emmmm!','accept()')}${btn('Không phải đâu','decline(this)')}</div>${returning&&state.page?'<button class="next" onclick="resumeTrip()">Đọc tiếp từ lần trước　→</button>':''}`,'','hero')
  after(()=>{if(!noCount)$('.speech').textContent=returning?'Ơ, em lại nhớ anh rồi à?':'Cuối cùng em cũng đến rồi à?'},750)
  after(()=>{if(!noCount)$('.speech').textContent='Anh chờ em mãi đấyyyy!'},3400)
 }
@@ -73,7 +73,7 @@ function lock(){
 function unlock(){
  if($('input').value.trim().replace(/[-/]/g,'')!==date.replaceAll('.','')){
  $('#hint').innerHTML=animal()+'<br>Ơ kìa, anh tưởng em nhớ chứ… Cho em thêm một cơ hội đó!';play($('.obj'),[{}, {translate:'-15px'},{translate:'15px'},{}],350);tone(180);return}
- ding();burst(W/2,H*.6,low?100:500);show(obj(2)+'<h1>'+date+'</h1><p>Ngày mà thế giới của anh có thêm một người đặc biệt.</p>','Mở cửa vũ trụ')
+ ding();burst(W/2,H*.6,low?100:500);show(obj(2)+'<h1>'+date+'</h1><p>Ngày mà thế giới của anh có thêm một người đặc biệt.</p>','Đến đảo tình yêu')
 }
 const planets=['Kỷ niệm','Nỗi nhớ','Hạnh phúc','Cái ôm','Tương lai']
 function space(){
@@ -99,3 +99,4 @@ addEventListener('resize',skyChange)
 document.addEventListener('pointermove',e=>{
  if(!reduce&&e.pointerType==='mouse'&&!window.ondeviceorientation&&backs[sc]===0)$('#sky').style.transform='scale(1.025) translate('+((e.clientX/W-.5)*1.5)+'%,'+((e.clientY/H-.5)*1.5)+'%)'
 })
+

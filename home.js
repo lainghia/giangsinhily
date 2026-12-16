@@ -107,7 +107,7 @@ function finale(){
 }
 function end(){
  show(`<h2>Nếu cuộc đời này là một cuốn sách…</h2><p>Thì em chính là chương mà anh muốn đọc đi đọc lại nhiều lần nhất.</p><div class="memory-film" aria-label="Cuộn phim kỷ niệm"><div class="film-reel" id="reel"></div><p id="film-note" aria-live="polite"></p><div class="film-controls"><button class="btn" aria-label="Ảnh trước" onclick="filmStep(-1)">←</button><button class="btn" id="film-toggle" onclick="filmToggle()">Tạm dừng</button><button class="btn" aria-label="Ảnh sau" onclick="filmStep(1)">→</button></div><div id="film-dots"></div></div><div class="planetEnd">${pic('images/couple/2.webp')}</div><h2><em>Merry Christmas, my love.</em></h2><p>From your Nghĩa, with all my heart.</p>${yes('Lưu lại kỷ niệm','downloadCard(-1)')}<div>${btn('Đọc lại thư của anh','go(13)')}${btn('Mở những lời yêu thương','go(5)')}${btn('Về nhà mình','go(11)')}${btn('Chơi lại từ đầu','state.page=0;go(0)')}</div>`,'')
- filmIndex=0;filmPlaying=!reduce;filmRender();filmSchedule()
+ if(secretReady())$('article').insertAdjacentHTML("beforeend",route(34,"Cuộc gọi bí mật"));filmIndex=0;filmPlaying=!reduce;filmRender();filmSchedule()
 }
 
 
@@ -121,7 +121,8 @@ function filmRender(){
  $('#film-dots').innerHTML=C.memories.map((m,i)=>'<button aria-label="Ảnh '+(i+1)+'" class="'+(i===filmIndex?'active':'')+'" onclick="filmSelect('+i+')"></button>').join('');
  if(!reduce)play(frame,[{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'translateX(0)'}],700);
 }
-function filmSchedule(){clearTimeout(filmTimer);if(filmPlaying&&sc===15)filmTimer=setTimeout(()=>{if(!$('#reel'))return;if(filmIndex===C.memories.length-1){filmPlaying=false;filmRender();return}filmIndex++;filmRender();filmSchedule()},4500);timers.push(filmTimer)}
+function filmSchedule(){clearTimeout(filmTimer);if(filmPlaying&&[15,20].includes(sc))filmTimer=setTimeout(()=>{if(!$('#reel'))return;if(filmIndex===C.memories.length-1){filmPlaying=false;filmRender();return}filmIndex++;filmRender();filmSchedule()},4500);timers.push(filmTimer)}
 function filmSelect(i){filmIndex=i;filmRender();filmSchedule()}
 function filmStep(n){filmSelect((filmIndex+n+C.memories.length)%C.memories.length)}
 function filmToggle(){filmPlaying=!filmPlaying;if(filmPlaying&&filmIndex===C.memories.length-1)filmIndex=0;filmRender();filmSchedule()}
+

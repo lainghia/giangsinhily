@@ -1,4 +1,4 @@
-const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],R=Math.random,pick=a=>a[Math.floor(R()*a.length)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,low=reduce||navigator.hardwareConcurrency<5
+let $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],R=Math.random,pick=a=>a[Math.floor(R()*a.length)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,low=reduce||navigator.hardwareConcurrency<5
 let ac,on=false,beat=0,track,output,sc=0,timers=[],particles=[],motion=null
 const after=(f,t)=>timers.push(setTimeout(f,t)),repeat=(f,t)=>timers.push(setInterval(f,t))
 function music(state){
@@ -23,7 +23,7 @@ function noise(d=.2,v=.04,h=550){
 }
 function song(){
  if(!on||track||document.hidden)return
- let i=beat++%32,k=[261.63,293.66,329.63,392,440,493.88,523.25,587.33,659.25],n=[2,3,4,6,5,3,2,-1,1,2,3,5,4,2,1,-1,0,2,4,6,7,6,4,3,2,3,1,2,0,-1,-1,-1][i],p=sc===13?.5:1
+ let i=beat++%32,k=[261.63,293.66,329.63,392,440,493.88,523.25,587.33,659.25],n=[2,3,4,6,5,3,2,-1,1,2,3,5,4,2,1,-1,0,2,4,6,7,6,4,3,2,3,1,2,0,-1,-1,-1][i],p=sc===13||sc===20?.5:sc>=16?2**(([0,2,5,-3,7][sc%5])/12):1
  if(sc===13&&i%2===1)return
  if([3,4,5,6,7].includes(sc)&&n>=0)n=(n+2)%9
  if(sc===14&&n>=0)n=[0,2,4,6,7,6,4,3][i%8]
@@ -105,3 +105,4 @@ function play(el,frames,d=600){return el?.animate(frames,{duration:reduce?1:d,ea
 
 function starNote(){pop('<h2>✧</h2><p>'+pick(miss)+'</p><i>Gửi '+pick(config.nicknames).toLowerCase()+' của anh</i>');ding()}
 function smile(){if($('#smile'))return;let el=document.createElement('span');el.id='smile';el.textContent='◡';document.body.append(el);setTimeout(()=>el.remove(),2300)}
+
