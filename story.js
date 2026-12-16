@@ -53,7 +53,7 @@ const heading=(s,small=titles[sc])=>`<div class="label">${small}</div><h1>${s}</
 let noCount=0
 function intro(){
  noCount=0
- show(`<h1>Chỉ dành cho em</h1><div class="stage">${animal(0)}<div class="speech">Ơ…</div></div><div class="label"><svg width="14" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="12" height="10" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 12v3"/></svg>Khu vực bảo mật cấp độ trái tim</div><div class="ask">Bạn có phải là ${heroName},<br>em bé đáng yêu nhất của anh Nghĩa không?</div><div id="choices">${yes('<b>♥</b> Dạ đúng là emmmm!','accept()')}${btn('Không phải đâu','decline(this)')}</div>${returning&&state.page?'<button class="next" onclick="go(state.page)">Đọc tiếp từ lần trước　→</button>':''}`,'','hero')
+ show(`<h1>Chỉ dành cho em</h1><div class="stage">${animal(0)}<div class="speech">Ơ…</div></div><div class="label"><svg width="14" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="12" height="10" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 12v3"/></svg>Khu vực bảo mật cấp độ trái tim</div><div class="ask">Bạn có phải là ${heroName},<br>em bé đáng yêu nhất của Hiếu Nghĩa không?</div><div id="choices">${yes('<b>♥</b> Dạ đúng là emmmm!','accept()')}${btn('Không phải đâu','decline(this)')}</div>${returning&&state.page?'<button class="next" onclick="go(state.page)">Đọc tiếp từ lần trước　→</button>':''}`,'','hero')
  after(()=>{if(!noCount)$('.speech').textContent=returning?'Ơ, em lại nhớ anh rồi à?':'Cuối cùng em cũng đến rồi à?'},750)
  after(()=>{if(!noCount)$('.speech').textContent='Anh chờ em mãi đấyyyy!'},3400)
 }
