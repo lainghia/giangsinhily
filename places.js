@@ -71,11 +71,28 @@ function catching(){
 }
 function ride(){wrap('Lên cao cùng anh','<div class="cabinRide">'+pair(true)+'</div><h2 id="skyline"></h2>'+route(18));play($('.cabinRide'),[{translate:'0 120px',scale:.5},{}],3100);after(()=>{$('#skyline').textContent='I LOVE YOU HOÀI';fireHeart();shard(1)},3100)}
 function cinema(){
- wrap('Rạp phim hai người','<button class="portrait" onclick="go(31)">'+pic('images/couple/1.webp')+'</button><div class="ticketForm">'+[['Vé','Gấu gặp thỏ','Cuộn phim hai đứa',...(C.video?['Video riêng']:[])],['Ghế đôi','A05','B09','C26'],['Ăn nhẹ','Bắp bơ','Chocolate'],['Nước','Trà sữa','Soda']].map(([n,...a])=>'<label>'+n+' <select>'+a.map(s=>'<option>'+s+'</option>').join('')+'</select></label>').join('')+'</div>'+yes('Vào rạp','screening()'))
+ wrap('Rạp phim hai người','<button class="portrait" onclick="go(31)">'+pic('images/couple/1.webp')+'</button><div class="ticketForm">'+[['Vé','Phim của hai đứa','Gấu gặp thỏ'],['Ghế đôi','A05','B09','C26'],['Ăn nhẹ','Bắp bơ','Chocolate'],['Nước','Trà sữa','Soda']].map(([n,...a])=>'<label>'+n+' <select>'+a.map(s=>'<option>'+s+'</option>').join('')+'</select></label>').join('')+'</div>'+yes('Vào rạp','screening()'))
 }
-function screening(){let a=all('select'),i=a[0].selectedIndex;wrap(a[0].value,'<div class="screen">'+(i===0?'<div class="meetMovie">'+pair()+'</div>':i===1?'<div id="reel"></div><p id="film-note"></p><div hidden id="film-dots"></div><button id="film-toggle" onclick="filmToggle()"></button>':'<video autoplay controls playsinline src="'+C.video+'"></video>')+'</div><p>'+a.slice(1).map(e=>e.value).join(' · ')+'</p>'+route(20,'Đổi vé'));$('#sky').style.filter='brightness(.18)';if(on)lullaby()
- if(i===1){filmIndex=0;filmPlaying=!reduce;filmRender();filmSchedule()}
- if(i===0){let p=$('.meetMovie');p.insertAdjacentHTML('beforeend','<p>Giữa một mùa đông thật rộng…</p>');after(()=>{p.style.backgroundImage='url('+bg(1)+')';$('.meetMovie p').textContent='Gấu tìm thấy một đôi tai trắng.'},2600);after(()=>{p.style.backgroundImage='url('+bg(0)+')';$('.meetMovie .pair').classList.add('hug');$('.meetMovie p').textContent='Và từ ấy, mùa đông có hai đứa.';rain()},5500)}
+function screening(){
+ const a=all('.ticketForm select'),i=a[0].selectedIndex
+ const content=i===1?'<div class="meetMovie">'+pair()+'</div>':'<video playsinline controls preload="metadata" aria-label="Phim của hai đứa" style="display:block;width:100%;max-height:56svh;aspect-ratio:910/512;object-fit:contain;background:black"></video>'
+ wrap(a[0].value,'<div class="screen">'+content+'</div><p>'+a.slice(1).map(e=>e.value).join(' · ')+'</p>'+route(20,'Đổi vé'))
+ $('#sky').style.filter='brightness(.18)'
+ if(!i){
+  const v=$('.screen video')
+  let resume=false
+  function restore(){if(resume&&!on)music(true);resume=false}
+  v.onplay=()=>{if(on){resume=true;music(false)}}
+  v.onended=restore
+  v.onerror=()=>{restore();toast('Phim chưa tải được. Em thử mở lại vé nhé.')}
+  v.src=C.video||'video/hoai.mp4'
+  v.play().catch(()=>{if(v.isConnected&&!v.error)toast('Chạm nút phát để xem phim nhé.')})
+  const observer=new MutationObserver(()=>{if(!v.isConnected){observer.disconnect();v.pause();v.onerror=null;v.removeAttribute('src');v.load();restore()}})
+  observer.observe(main,{childList:true,subtree:true})
+  return
+ }
+ if(on)lullaby()
+ if(i===1){let p=$('.meetMovie');p.insertAdjacentHTML('beforeend','<p>Giữa một mùa đông thật rộng…</p>');after(()=>{p.style.backgroundImage='url('+bg(1)+')';$('.meetMovie p').textContent='Gấu tìm thấy một đôi tai trắng.'},2600);after(()=>{p.style.backgroundImage='url('+bg(0)+')';$('.meetMovie .pair').classList.add('hug');$('.meetMovie p').textContent='Và từ ấy, mùa đông có hai đứa.';rain()},5500)}
 }
 
 function oldLake(){
@@ -125,4 +142,5 @@ function walkMaze(v){let a=pathMaze(loc,v);if(a.length<2)return;loc=a[1];D.loc=l
  if(loc===120){D.loc=0;save();wrap('Tìm thấy anh rồi!',pair(true)+'<p>Dù có đi lạc bao nhiêu lần, anh vẫn muốn tìm đường về phía em.</p>'+route(26,'Đi lại')+route(4,'Ôm anh'));shard(0);return}renderMaze()
 }
 document.addEventListener('keydown',e=>{let i=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].indexOf(e.key);if(i>=0&&$('#maze')&&!modal.open){e.preventDefault();moveMaze(i)}})
+
 
