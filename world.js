@@ -8,7 +8,7 @@ const art=n=>'world/'+n+'.webp',icon=(i,k='token')=>pic(art('i'+i),k),place=i=>n
 function outfit(n){return D.wear[+(n===2)].map(i=>icon(i,'wear w'+i)).join('')}
 function collectPhoto(i){if(!D.pictures.includes(i)){D.pictures.push(i);save()}}
 function resumeTrip(){if(!ac)music(true);go(D.last||16)}
-function go(i,back=false){
+function renderRoom(i,back=false){
  if(!Number.isInteger(i)||i<0||i>34)return
  if(i===30&&!D.key)return inventory()
  if(i===34&&!secretReady())return toast('Tìm chiếc rương, vì sao và bông hoa bí mật nhé.')
@@ -25,20 +25,18 @@ function go(i,back=false){
  main.innerHTML='<article></article>'
  const image=i===26?'d0':i===27?null:i>=17&&i<=25?i-17:i===32?5:i===33?3:i===31?2:null
  Object.assign($('#sky').style,{backgroundImage:'url('+(image!==null?art(image):bg(i===27?4:0))+')',backgroundSize:'cover',filter:i===16?'':'brightness(.6) blur(2px)',transform:'scale(1.025)'})
- if(i>=17&&i<=29)D.pos=locations[i-17];if(i>=17&&i<=29&&!D.seen.includes(i)){D.seen.push(i);D.coins++}
- ;[island,garden,park,castle,cinema,bakery,shop,lake,observatory,station,forest,house,moon,crystal,dream,hidden,rabbitHome,tunnel,callLove][i-16]()
+ if(i>=17&&i<=29&&!D.seen.includes(i)){D.seen.push(i);D.coins++}
+ ;[island,gardenView,park,castle,cinema,kitchen,shop,lake,observatory,station,forest,house,moon,dinner,dream,hidden,rabbitHome,tunnel,callLove][i-16]()
  tone(260*2**((i%12)/12),1.4,.045)
  }
  if(i>=2){
  D.last=i;state.page=i;save()
  document.body.insertAdjacentHTML('beforeend',`<nav><button aria-label="Quay lại" onclick="go(trail.pop()??16,true)">↶</button><button onclick="go(16)">Về đảo</button><button class="miniMap" aria-label="Bản đồ" onclick="mapList()">${pic(art('map'))}<i style="left:${D.pos[0]}%;top:${D.pos[1]}%"></i></button><button aria-label="Gợi ý" onclick="help()">?</button><button class="bag" aria-label="Túi đồ" onclick="inventory()">${pic(ch(2))}${D.bits.length}/7</button></nav>`)
- if(i!==16&&i!==34){let l=i>=16?links[i-16]:[[24,28],[25,17],[26,28],[19,28],[18,22],[18,20],[19,20],[19,27],[28,27],[27,32],[23,24],[29,19],[29],[29,16]][i-2]
- main.insertAdjacentHTML('beforeend','<div class="paths">'+l.map(j=>route(j,'↗ '+place(j))).join('')+'</div>')}
- if(i>=16&&i<30)after(eventTiny,13000+R()*14000)
+
  }
 }
-function menu(){if(sc<2)return chapters();mapList()}
-function mapList(){pop('<h2>Đảo tình yêu</h2><p>'+D.seen.length+' / 13 nơi đã ghé · '+D.coins+' xu</p><div class="menu">'+names.slice(1,14).map((n,i)=>`<button onclick="go(${i+17})">${D.seen.includes(i+17)?'♥':'◇'} ${n}</button>`).join('')+'</div>'+route(16)+btn('Các cảnh cũ','chapters()')+btn(reduce?'Bật chuyển động':'Giảm chuyển động','less()')+(D.key?route(30):'')+(secretReady()?route(34):''))}
+function legacyMenu(){if(sc<2)return chapters();mapList()}
+function oldList(){pop('<h2>Đảo tình yêu</h2><p>'+D.seen.length+' / 13 nơi đã ghé · '+D.coins+' xu</p><div class="menu">'+names.slice(1,14).map((n,i)=>`<button onclick="go(${i+17})">${D.seen.includes(i+17)?'♥':'◇'} ${n}</button>`).join('')+'</div>'+route(16)+btn('Các cảnh cũ','chapters()')+btn(reduce?'Bật chuyển động':'Giảm chuyển động','less()')+(D.key?route(30):'')+(secretReady()?route(34):''))}
 function less(){reduce=D.reduce=!reduce;document.body.classList.toggle('still',reduce);save();mapList()}
 if(D.reduce!=null)reduce=D.reduce
 document.body.classList.toggle('still',reduce)
@@ -62,12 +60,12 @@ function eventTiny(){if(modal.open||document.hidden||reduce)return
  let e=document.createElement('button');e.className='surprise';let k=Math.floor(R()*6);e.innerHTML=[obj(5,'mini'),obj(7,'mini'),obj(3,'mini'),animal(0),icon(1),obj(2,'mini')][k]+'<span>'+['Hoa tặng em','Quà từ trên mây','Một ngôi sao lạc','Gấu nhắn em','Mưa hoa','Anh yêu em'][k]+'</span>';e.onclick=()=>{D.coins++;save();rain(k===4?'❀':'♡');toast(pick(miss));e.remove()};document.body.append(e);after(()=>e.remove(),7500)}
 
 const locations=[[15,34],[20,16],[50,16],[82,50],[66,30],[44,70],[68,62],[85,39],[77,13],[15,53],[21,63],[20,81],[68,82]]
-function island(){
- show(`<div class="atlas"><div id="land">${pic(art('map'),'terrain')}<div class="water"></div>${locations.map(([x,y],j)=>`<button class="pin ${D.seen.includes(j+17)?'seen':''}" style="left:${x}%;top:${y}%" onclick="travel(${j})"><i></i>${place(j+17)}</button>`).join('')}<div id="walk">${pair()}</div>${D.key?'<button class="portal" onclick="go(30)">☾ Cổng ước mơ</button>':''}</div></div><div class="mapTitle"><strong>Love Island</strong><small>Every path leads me to you.</small></div><div class="zoom"><button onclick="camera(-.25)">−</button><button onclick="camera(0)">◎</button><button onclick="camera(.25)">+</button></div>`,'','atlasPage')
+function mapCamera(){
+ show(`<div class="atlas"><div id="land">${pic(art('map'),'terrain')}<div class="water"></div><div id="walk">${pair()}</div></div></div><div class="mapTitle"></div><div class="zoom"><button onclick="camera(-.25)">−</button><button onclick="camera(0)">◎</button><button onclick="camera(.25)">+</button></div>`,'','atlasPage')
  let land=$('#land'),scale=1,angle=0,x=0,y=0,pt=new Map(),dist=0,moved=false
  function paint(){land.style.transform=`translate(${x}px,${y}px) scale(${scale}) rotate(${angle}deg)`;land.style.setProperty('--a',-angle+'deg')}
  camera=n=>{if(!n){x=y=angle=0;scale=1}else scale=Math.min(2.5,Math.max(.8,scale+n));paint()}
- walkTo(...D.pos)
+ walkTo(...(day.pos||[49,48]))
  land.onpointerdown=e=>{if(lockTrip)return;pt.set(e.pointerId,[e.clientX,e.clientY]);moved=false;if(!e.target.closest('button'))land.setPointerCapture(e.pointerId)}
  land.onpointermove=e=>{if(!pt.has(e.pointerId)||lockTrip)return;let [a,b]=pt.get(e.pointerId),dx=e.clientX-a,dy=e.clientY-b;if(!moved&&Math.abs(dx)+Math.abs(dy)<4)return;moved=true;pt.set(e.pointerId,[e.clientX,e.clientY])
  if(pt.size===2){let [[u,v],[m,n]]=[...pt.values()],d=Math.hypot(u-m,v-n);if(dist&&dist!==d)camera((d-dist)/180);dist=d}
@@ -77,8 +75,8 @@ function island(){
  land.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false;return}if(!e.target.closest('button')){let r=land.getBoundingClientRect(),a=-angle*Math.PI/180,u=e.clientX-r.left-r.width/2,v=e.clientY-r.top-r.height/2,l=land.offsetWidth*scale/100;walkTo(50+(u*Math.cos(a)-v*Math.sin(a))/l,50+(v*Math.cos(a)+u*Math.sin(a))/l)}},true)
  land.onwheel=e=>{e.preventDefault();camera(e.deltaY>0?-.1:.1)}
 }
-function walkTo(x,y){let w=$('#walk');D.pos=[Math.min(89,Math.max(11,x)),Math.min(73,Math.max(14,y))];let dot=$('.miniMap i');if(dot){dot.style.left=D.pos[0]+'%';dot.style.top=D.pos[1]+'%'}w.style.left=D.pos[0]+'%';w.style.top=D.pos[1]+'%';noise(.12);save()}
-function travel(j){if(lockTrip)return;lockTrip=true;let [x,y]=locations[j];walkTo(x,y);ding();let l=$('#land');all('.pin')[j].classList.add('seen');after(()=>{l.style.transition='transform .88s ease-in';l.style.transform='scale(2.6) translate('+(50-x)+'%,'+(50-y)+'%)';l.style.setProperty('--a','0deg')},430);after(()=>go(j+17),reduce?20:1280)}
+function oldWalk(x,y){let w=$('#walk');D.pos=[Math.min(89,Math.max(11,x)),Math.min(73,Math.max(14,y))];let dot=$('.miniMap i');if(dot){dot.style.left=D.pos[0]+'%';dot.style.top=D.pos[1]+'%'}w.style.left=D.pos[0]+'%';w.style.top=D.pos[1]+'%';noise(.12);save()}
+function oldTravel(j){if(lockTrip)return;lockTrip=true;let [x,y]=locations[j];walkTo(x,y);ding();let l=$('#land');all('.pin')[j].classList.add('seen');after(()=>{l.style.transition='transform .88s ease-in';l.style.transform='scale(2.6) translate('+(50-x)+'%,'+(50-y)+'%)';l.style.setProperty('--a','0deg')},430);after(()=>go(j+17),reduce?20:1280)}
 function gateway(title,ls,extra=''){wrap(title,'<div class="scenery">'+extra+'</div><div class="doors">'+ls.map(([n,f])=>btn(n,typeof f==='number'?'go('+f+')':f)).join('')+'</div>')}
 function castle(){gateway('Lâu đài ký ức',[['Phòng ảnh',8],['Phòng phim',20],['Thư tình',13],['111 điều',5],['Ngày sau','futureNote()'],['Cửa pha lê',flag('key')?9:"toast('Lật bức tranh trong rạp phim nhé.')"]],pair(true))}
 function futureNote(){pop('<h2>Điều anh muốn cùng em làm</h2>'+pic(art('d'+(1+Math.floor(R()*8))))+'<p>'+pick(reasons.slice(20,36))+'</p>'+route(25))}

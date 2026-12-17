@@ -64,6 +64,7 @@ function album(){
 function photo(i){
  if(i>=0&&i<6)collectPhoto(i);let a=C.photos;i=(i+a.length)%a.length;let p=a[i];noise(.4)
  pop(`<button class="pol large" onclick="flip(this)"><span>${pic(p.src,p.real?'real-photo':'')}${p.title}<br>${p.date||''}</span><span hidden>${p.note}</span></button><p class="fine">Chạm để lật · Vuốt để chuyển ảnh</p>${btn('←','photo('+(i-1)+')')} ${i+1} / ${a.length} ${btn('→','photo('+(i+1)+')')}`)
+ if(i<6)$('section').insertAdjacentHTML('beforeend','<div>'+btn(day.images.includes(i)?'Gỡ khỏi tường':'Treo ở nhà','pinPhoto('+i+')')+btn('Trang trí ảnh','editPhoto('+i+')')+'</div>')
  let el=$('.large'),x;
  if(p.src.endsWith('/0.webp')){el.insertAdjacentHTML('beforeend','<i id="bite" aria-label="Bánh dâu"></i>');$('#bite').onclick=e=>{e.stopPropagation();e.target.classList.add('bit');noise();tone(520)}}
  play(el,[{transform:'perspective(700px) rotateY(72deg) scale(.75)'},{}])
@@ -97,12 +98,12 @@ async function downloadCard(i){
  g.textAlign='center';g.fillStyle='#883554'
  function line(s,y,n=44,f='N'){g.font=n+'px '+f;g.fillText(s,540,y,920)}
  try{
- if(end){await imageAt(bg(0),-975,0,3030,1920);g.fillStyle='#fff1d9';line('Merry Christmas, my love',276,66,'Play');line(B,426,89,'Play');await document.fonts.ready;let photo=new Image();photo.src=C.memories[0].src;await photo.decode();let scale=Math.min(820/photo.width,820/photo.height),pw=photo.width*scale,ph=photo.height*scale;g.fillStyle='#fff9f1';g.fillRect(96,510,888,880);g.drawImage(photo,(1080-pw)/2,510+(880-ph)/2,pw,ph);g.fillStyle='#261748bd';g.fillRect(36,1400,1008,484);g.fillStyle='#fff1d9';line('Nghĩa ♡ Hoài',1540,84,'Play');line(date+'  —  ∞',1640);line('From your Nghĩa, with all my heart.',1770)}
+ if(end){await imageAt(bg(0),-975,0,3030,1920);g.fillStyle='#fff1d9';line('Merry Christmas, my love',276,66,'Play');line(B,426,89,'Play');await document.fonts.ready;let photo=new Image();photo.src=C.memories[day.images[0]??0].src;await photo.decode();let scale=Math.min(820/photo.width,820/photo.height),pw=photo.width*scale,ph=photo.height*scale;g.fillStyle='#fff9f1';g.fillRect(96,510,888,880);g.drawImage(photo,(1080-pw)/2,510+(880-ph)/2,pw,ph);g.fillStyle='#261748bd';g.fillRect(36,1400,1008,484);g.fillStyle='#fff1d9';line('Nghĩa ♡ Hoài',1540,84,'Play');line(date+'  —  ∞',1640);line('From your Nghĩa, with all my heart.',1770)}
  if(pact){line('Hợp đồng yêu đương vô thời hạn',144,66,'Play');line(A+'   ♡   '+B,240);line(date,320);g.textAlign='left';g.font='38px N';let y=440
  for(let [j,s] of [...terms,promiseText].entries()){let words=(j<7?'Điều '+(j+1)+'. ':'♡ ')+s,row='';for(let w of words.split(' ')){if(g.measureText(row+w).width>885){g.fillText(row,92,y);y+=53;row=''}row+=w+' '}g.fillText(row,92,y);y+=85}
  g.drawImage($('#sign'),140,1840,800,200);g.textAlign='center';line('♥   Nghĩa  &  Hoài   ♥',2160,50,'Play')}
  if(ticket){line('PHIẾU HẸN   ·   NH 0509 '+String(i+1).padStart(3,'0'),165);await imageAt(toySrc(i),320,235,440,440);line(C.vouchers[i],790,60,'Play');line('Dành riêng cho '+B,925);line('Hiếu Nghĩa ♡',1110,65,'Play')}
- g.strokeStyle='#e9ad95';g.lineWidth=4;g.strokeRect(36,36,1008,c.height-72)
+ g.strokeStyle=end&&day.bundle?hues[day.bundle.ids[0]]:'#e9ad95';g.lineWidth=4;g.strokeRect(36,36,1008,c.height-72)
  let a=document.createElement('a');a.download=(end?'Noel':pact?'Hop-dong':'Phieu-'+(i+1))+'-Nghia-Hoai.png';a.href=c.toDataURL('image/png');document.body.append(a);a.click();a.remove()
  if(!modal.open)pop(pic(a.href)+'<p>Nếu máy chưa tải, em nhấn giữ ảnh để lưu nhé.</p>');else $('section').insertAdjacentHTML('beforeend',pic(a.href))
  }catch{if(modal.open)modal.close();toast('Trình duyệt chặn xuất ảnh. Em thử mở bằng Safari hoặc Chrome nhé.')}

@@ -8,25 +8,33 @@ function bloom(){mark('bloom');burst(W/2,H/2,40,'❦');let h=$('h1');h.textConte
 function bouquet(){if(D.flowers.length<3)return toast('Hái ba bông hoa để gói nhé.');wrap('Bó hoa tặng em','<canvas class="studio" width="720" height="760"></canvas><p>Giấy gói <input type="color" value="'+(D.paper||'#eb9fae')+'" oninput="D.paper=this.value;paintGift()"> Dây nơ <input type="color" value="'+(D.ribbon||'#a33155')+'" oninput="D.ribbon=this.value;paintGift()"></p>'+yes('Lưu bó hoa','png()')+route(17,'Trồng tiếp'));paintGift()}
 function png(){let a=document.createElement('a');a.download='Thu-Hoai.png';a.href=$('.studio').toDataURL();a.click();pop(pic(a.href)+'<p>Em cũng có thể nhấn giữ ảnh để lưu.</p>')}
 let stock={}
-async function paintGift(){
- let c=$('.studio');if(!c)return;save()
- let f=sc===17,imgs=f?D.flowers.slice(-9):D.cake.items.map(a=>a.i)
- await Promise.all([...new Set(imgs.filter(i=>i!==17))].map(async i=>{let img=stock[i]??=new Image();if(!img.src)img.src=i===16?deco(2):art('i'+i);await img.decode()}))
- if(!c.isConnected||(!f&&D.cake.items.some(a=>a.i!==17&&!stock[a.i]?.naturalWidth)))return;let g=c.getContext('2d');g.fillStyle='#fff0e6';g.fillRect(0,0,720,760);g.textAlign='center';g.font='italic 48px Play';g.fillStyle='#8e3554';g.fillText(B,360,85)
+async function paintGift(cake,canvas){
+ let c=canvas||$('.studio');if(!c)return;save();cake=cake||D.cake
+ let f=sc===17,imgs=f?D.flowers.slice(-9):cake.items.map(a=>a.i)
+ await Promise.all([...new Set(imgs.filter(i=>i<17))].map(async i=>{let img=stock[i]??=new Image();if(!img.src)img.src=i===16?deco(2):art('i'+i);await img.decode()}))
+ if(!c.isConnected||(!f&&cake.items.some(a=>a.i<17&&!stock[a.i]?.naturalWidth)))return;let g=c.getContext('2d');g.fillStyle='#fff0e6';g.fillRect(0,0,720,760);g.textAlign='center';g.font='italic 48px Play';g.fillStyle='#8e3554';if(!canvas)g.fillText(B,360,85)
  if(f){
  g.fillStyle=D.paper||'#eb9fae';g.fill(new Path2D('M100 260 L620 260 L405 710 L315 710 Z'))
  imgs.forEach((i,k)=>{let a=k*2.4,r=Math.sqrt(k)*64;g.drawImage(stock[i],249+r*Math.cos(a),190+r*.67*Math.sin(a),218,218)})
  g.fillStyle=D.ribbon||'#a33155';g.fill(new Path2D('M360 540 Q170 400 220 580 Q280 630 360 540 Q550 400 500 580 Q440 630 360 540'))
  }else{
- let k=D.cake;g.fillStyle=k.color;g.shadowColor='#a5405d77';g.shadowOffsetY=28;g.shadowBlur=10;g.beginPath()
- if(!k.shape)g.arc(360,390,245,0,7);else if(k.shape===1)g.roundRect(125,165,470,450,64);else{g.moveTo(360,660);g.bezierCurveTo(-180,260,230,40,360,244);g.bezierCurveTo(490,40,900,260,360,660)}
+ let k=cake;g.fillStyle=k.color;g.shadowColor='#a5405d77';g.shadowOffsetY=28;g.shadowBlur=10;g.beginPath()
+ if(k.shape>=4){
+ for(let t of [-1,1]){g.beginPath();g.ellipse(360+t*(k.shape===4?172:106),218,70,k.shape===4?70:125,t*.22,0,7);g.fill();g.fillStyle='#fff4e6ac';g.fill();g.fillStyle=k.color}
+ g.beginPath()
+ }
+ if(!k.shape||k.shape>=3)g.arc(360,390,245,0,7);else if(k.shape===1)g.roundRect(125,165,470,450,64);else{g.moveTo(360,660);g.bezierCurveTo(-180,260,230,40,360,244);g.bezierCurveTo(490,40,900,260,360,660)}
  g.fill();g.shadowColor='transparent'
- for(let {i,x,y} of k.items){if(i===17){g.fillStyle='#d84b71';g.fillRect(x-10,y-36,20,82);if(!k.out){g.beginPath();g.ellipse(x,y-54,13,23,.18,0,7);g.fillStyle='#ffac35';g.fill()}}else g.drawImage(stock[i],x-48,y-48,96,96)}
+ let shade=g.createLinearGradient(0,180,0,630);shade.addColorStop(0,'#ffffff69');shade.addColorStop(.5,'#ffffff09');shade.addColorStop(1,'#90264e55');g.fillStyle=shade;g.fill();g.strokeStyle='#fff7eac2';g.lineWidth=15;g.setLineDash([2,18]);g.lineCap='round';g.stroke();g.setLineDash([])
+ if(k.shape===3){g.beginPath();g.arc(360,365,163,0,7);g.fillStyle='#fff2e6';g.shadowColor='#84254d66';g.shadowBlur=22;g.fill();g.shadowColor='transparent';g.stroke()}
+ if(k.shape>=4){for(let t of [-1,1]){g.fillStyle='#5b3221';g.beginPath();g.arc(360+t*83,305,14,0,7);g.fill();g.fillStyle='#ff8b96';g.beginPath();g.ellipse(360+t*128,342,38,19,0,0,7);g.fill()}}
+ 
+ for(let {i,x,y} of k.items){if(i===18){g.fillStyle='#fff9ed';g.beginPath();g.arc(x,y,14,0,7);g.fill()}else if(i===17){g.fillStyle='#d84b71';g.fillRect(x-10,y-36,20,82);if(!k.out){g.beginPath();g.ellipse(x,y-54,13,23,.18,0,7);g.fillStyle='#ffac35';g.fill()}}else g.drawImage(stock[i],x-48,y-48,96,96)}
  g.fillStyle='#692742';g.font='bold 36px N';g.fillText(k.note,360,405,355)
  }}
 function bakery(){
  D.cake??={color:'#ffaeca',shape:0,note:'Yêu em',items:[]};let k=D.cake
- wrap('Tiệm bánh của em',choice(['Tròn','Vuông','Trái tim'],'shapeCake')+'<input type="color" aria-label="Màu kem" value="'+k.color+'" oninput="D.cake.color=this.value;paintGift()"><canvas class="studio" width="720" height="760"></canvas><input maxlength="30" aria-label="Lời chúc" oninput="D.cake.note=this.value;paintGift()"><div>'+choice(['Dâu','Chocolate','Tim','Nến'],'addCake')+btn('Hoàn tác','D.cake.items.pop();paintGift()')+'</div>'+yes('Thổi nến','blow()')+btn('Lưu bánh','png()')+'<div id="party"></div>')
+ wrap('Tiệm bánh của em',choice(['Tròn','Vuông','Trái tim','Hai tầng','Gấu','Thỏ'],'shapeCake')+'<input type="color" aria-label="Màu kem" value="'+k.color+'" oninput="D.cake.color=this.value;paintGift()"><canvas class="studio" width="720" height="760"></canvas><input maxlength="30" aria-label="Lời chúc" oninput="D.cake.note=this.value;paintGift()"><div>'+choice(['Dâu','Chocolate','Tim','Nến'],'addCake')+btn('Hoàn tác','D.cake.items.pop();paintGift()')+'</div>'+yes('Thổi nến','blow()')+btn('Lưu bánh','png()')+'<div id="party"></div>')
  $('article input[maxlength]').value=k.note;let c=$('.studio'),drag
  function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.x)*720/r.width,(e.clientY-r.y)*760/r.height]}
  c.onpointerdown=e=>{let [x,y]=point(e);drag=[...k.items].reverse().find(a=>Math.hypot(x-a.x,y-a.y)<65);c.setPointerCapture(e.pointerId)}

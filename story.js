@@ -23,7 +23,7 @@ function pet(el,e){
 document.addEventListener('touchstart',e=>{if(e.touches.length>1&&new Set(Array.from(e.touches,t=>t.target.closest('.animal')).filter(Boolean)).size>1){$('.pair')?.classList.add('hug');burst()}},{passive:true})
 function hello(){let h=new Date(Date.now()+25200000).getUTCHours();return h<5||h>=23?'Muộn rồi đó công chúa nhỏ, nhớ nghỉ ngơi nhé!':h<11?'Chào buổi sáng em bé của anh!':h<14?'Em đã ăn trưa chưa đấyyyy?':'Hôm nay của em thế nào rồi?'}
 function chapters(){
- pop(`<h2>Nghĩa ♡ Hoài</h2><p>${hello()}</p>${state.page?yes('Đọc tiếp · '+titles[state.page],'resumeTrip()'):''}<div class="menu">${titles.map((t,i)=>`<button onclick="go(${i})">${String(i+1).padStart(2,'0')} · ${t}</button>`).join('')}</div><p class="fine">${state.read.length} lời đã mở · ${state.won.length} phiếu hẹn</p>${btn('Xóa dữ liệu','resetData()')}${window.DeviceOrientationEvent?btn('Nghiêng bầu trời','tilt()'):''}`)
+ pop(`<h2>Nghĩa ♡ Hoài</h2><p>${hello()}</p>${state.page?yes('Đọc tiếp · '+place(state.page),'resumeTrip()'):''}<div class="menu">${titles.map((t,i)=>`<button onclick="go(${i})">${String(i+1).padStart(2,'0')} · ${t}</button>`).join('')}</div><p class="fine">${state.read.length} lời đã mở · ${state.won.length} phiếu hẹn</p>${btn('Xóa dữ liệu','resetData()')}${window.DeviceOrientationEvent?btn('Nghiêng bầu trời','tilt()'):''}`)
 }
 async function tilt(){try{if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw 0;window.ondeviceorientation=e=>{if(!reduce)$('#sky').style.transform='scale(1.04) translateX('+Math.min(1,Math.max(-1,e.gamma/40))+'%)'};modal.close();toast('Nghiêng điện thoại thật nhẹ nhé!')}catch{modal.close();toast('Em vẫn có thể chạm vào bầu trời nhé.')}}
 function resetData(){pop('<p>Xóa tiến trình, phiếu hẹn, lời đã đọc và điều ước trên máy này?</p>'+btn('Giữ lại','modal.close()')+yes('Xóa và chơi lại','erase()'))}
@@ -40,9 +40,9 @@ function legacy(i){
  document.body.classList.toggle('cabin',i===11)
  document.body.classList.toggle('skyway',i===2)
  if(i<15)new Image().src=bg(backs[i+1])
- if(ac&&on){output.gain.setTargetAtTime(.18,ac.currentTime,.1);after(()=>output.gain.setTargetAtTime(1,ac.currentTime,.45),320)}
+ if(ac&&on&&!reduce){output.gain.setTargetAtTime(.18,ac.currentTime,.1);after(()=>output.gain.setTargetAtTime(1,ac.currentTime,.45),320)}
  scrollTo(0,0);main.innerHTML='<article></article>'
- ;[intro,lock,space,clockScene,road,jar,meter,claw,album,contract,drawers,home,wish,readLetter,bye,end][i]()
+ ;[intro,lock,space,clockScene,road,jar,meter,claw,album,contract,drawers,home,wish,readLetter,reveal,credits][i]()
 }
 function show(html,next='Đi tiếp cùng anh',cl=''){
  $('.starSecret')?.remove()
@@ -51,7 +51,7 @@ function show(html,next='Đi tiếp cùng anh',cl=''){
 }
 const heading=(s,small=titles[sc])=>`<div class="label">${small}</div><h1>${s}</h1>`
 let noCount=0
-function intro(){
+function originalIntro(){
  noCount=0
  show(`<h1>Lạc vào thế giới của chúng mình</h1><div class="stage">${animal(0)}<div class="speech">Ơ…</div></div><div class="label"><svg width="14" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="12" height="10" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 12v3"/></svg>Khu vực bảo mật cấp độ trái tim</div><div class="ask">Bạn có phải là ${heroName},<br>em bé đáng yêu nhất của Hiếu Nghĩa không?</div><div id="choices">${yes('<b>♥</b> Dạ đúng là emmmm!','accept()')}${btn('Không phải đâu','decline(this)')}</div>${returning&&state.page?'<button class="next" onclick="resumeTrip()">Đọc tiếp từ lần trước　→</button>':''}`,'','hero')
  after(()=>{if(!noCount)$('.speech').textContent=returning?'Ơ, em lại nhớ anh rồi à?':'Cuối cùng em cũng đến rồi à?'},750)
@@ -73,7 +73,7 @@ function lock(){
 function unlock(){
  if($('input').value.trim().replace(/[-/]/g,'')!==date.replaceAll('.','')){
  $('#hint').innerHTML=animal()+'<br>Ơ kìa, anh tưởng em nhớ chứ… Cho em thêm một cơ hội đó!';play($('.obj'),[{}, {translate:'-15px'},{translate:'15px'},{}],350);tone(180);return}
- ding();burst(W/2,H*.6,low?100:500);show(obj(2)+'<h1>'+date+'</h1><p>Ngày mà thế giới của anh có thêm một người đặc biệt.</p>','Đến đảo tình yêu')
+ ding();burst(W/2,H*.6,low?100:500);show(obj(2)+'<h1>'+date+'</h1><p>Ngày mà thế giới của anh có thêm một người đặc biệt.</p>','Đến thị trấn của mình')
 }
 const planets=['Kỷ niệm','Nỗi nhớ','Hạnh phúc','Cái ôm','Tương lai']
 function space(){

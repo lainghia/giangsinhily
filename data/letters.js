@@ -1,22 +1,28 @@
-const letter=`Gửi Nguyễn Thu Hoài, em bé của anh!
-Vậy là chúng mình đã cùng nhau đón mùa Giáng sinh đầu tiên rồi đấy.
-Anh vẫn thấy thật kỳ diệu khi giữa rất nhiều người ngoài kia, chúng mình lại có thể gặp nhau, thích nhau và trở thành một phần trong cuộc sống của nhau.
+const letter=`Gửi Nguyễn Thu Hoài, cô gái nhỏ mà anh thương!
+Không biết từ lúc nào mà anh bắt đầu thích nghĩ về những điều rất đỗi bình thường của tương lai.
+Một buổi sáng thức dậy có người để chúc ngày mới.
+Một buổi chiều cùng nhau đi mua vài món đồ linh tinh.
+Một buổi tối chẳng cần phải đi đâu, chỉ cần ngồi cạnh nhau thôi cũng thấy vui.
+Trước đây anh cứ nghĩ hạnh phúc phải là một điều gì đó thật lớn lao.
+Nhưng từ khi có em, anh lại thấy hạnh phúc đôi khi chỉ là nhìn thấy tên em hiện lên trên màn hình điện thoại.
+Là được nghe em kể những chuyện chẳng đầu chẳng cuối.
+Là được nghĩ xem hôm nay mình có thể làm gì để em vui hơn một chút.
 Ngày 05 tháng 09 năm 2026, thế giới vẫn quay như mọi ngày.
 Nhưng thế giới của anh thì khác.
 Vì từ hôm ấy, trong những dự định của anh bắt đầu có thêm một người mang tên Nguyễn Thu Hoài.
-Anh không biết từ bao giờ mà một người lại có thể khiến anh vui chỉ bằng một tin nhắn, khiến anh nhớ nhung chỉ vì một ngày chưa được gặp.
-Trước đây, Giáng sinh đối với anh cũng chỉ là một ngày lễ bình thường. Nhưng kể từ khi có em, anh lại có thêm một người để mong được gặp, một người để chuẩn bị những điều bất ngờ và một người để anh muốn dành những điều dịu dàng nhất.
-Anh biết đôi khi anh còn vụng về, còn có những lúc chẳng biết phải thể hiện tình cảm của mình như thế nào.
-Nhưng anh vẫn luôn muốn cố gắng, để em có thể cảm nhận được rằng mình đang được yêu thương thật nhiều.
-Anh mong em luôn được là chính mình khi ở bên anh.
-Có thể trẻ con một chút, nhõng nhẽo một chút, có thể kể cho anh nghe những câu chuyện chẳng đầu chẳng cuối, cũng có thể im lặng khi em chỉ muốn được ôm.
-Anh mong những mùa Giáng sinh sau này, người cùng anh đi ngắm đèn, cùng anh chụp những bức ảnh ngốc nghếch, cùng anh ăn những món ngon và cùng anh than trời lạnh vẫn sẽ là em.
-Cảm ơn em vì đã xuất hiện trong cuộc đời anh.
+Anh đã tạo ra khu vườn này vì anh muốn được tặng hoa cho em.
+Anh đã tạo ra tiệm bánh vì anh muốn cùng em làm những điều ngốc nghếch.
+Anh đã tạo ra căn nhà này vì đôi khi anh cũng muốn tưởng tượng về một tương lai có hai đứa mình.
+Còn lý do anh tạo ra cả thế giới này...
+Đơn giản là vì anh muốn cô gái anh yêu được mỉm cười.
+Anh không biết món quà nhỏ này có khiến em vui được bao nhiêu.
+Nhưng từng bông hoa, từng ngôi sao, từng dòng chữ trong đây đều mang theo một chút tình cảm mà anh muốn dành cho em.
+Anh mong rằng dù sau này chúng mình có đi qua bao nhiêu mùa đông nữa, người mà anh muốn cùng đón Giáng sinh vẫn sẽ là em.
+Cảm ơn em vì đã xuất hiện.
 Cảm ơn em vì đã cho anh cơ hội được yêu thương em.
-Và cảm ơn em vì đã là Nguyễn Thu Hoài của anh.
-Merry Christmas, my little princess.
+Giáng sinh đầu tiên của chúng mình thật vui nhé, em bé.
 Anh yêu em.
-Người yêu của em,
+Người thương em rất nhiều,
 Lại Như Hiếu Nghĩa.`
 const letters={
 'buồn':'Em bé à, hôm nay có chuyện gì khiến em buồn thế?\nNếu hôm nay là một ngày chẳng dễ dàng, em cũng không cần phải cố tỏ ra mình ổn đâu. Cứ nghỉ ngơi một chút nhé.\nAnh mong mình có thể ở bên cạnh, ôm em thật lâu và lắng nghe tất cả những gì em muốn kể.',
@@ -30,3 +36,4 @@ const letters={
 const miss='Cho anh xin một góc nhỏ trong chăn với.|Anh vừa gửi một nụ hôn, em nhận được chưa?|Có một chú gấu đang đếm ngược đến lần gặp em.|Mượn vai anh một chút nhé?|Cả dải ngân hà cũng không ôm vừa nỗi nhớ này.|Anh đang cười vì biết em bấm vào đây.|Bé Hoài ơi, quay sang đây anh bảo nhỏ. Yêu em!|Gửi em một cái nắm tay từ xa.|Nỗi nhớ của anh vừa tăng thêm một tầng mây.|Mai mình lại thích nhau tiếp nhé.|Anh đặt trước một cái ôm cho lần tới.|Hôm nay anh muốn nghe giọng em.|Chỗ ngồi cạnh anh vẫn để dành cho thỏ.|Em cười một cái cho trời bớt lạnh đi.|Nhớ ăn ngon nhé, người anh thương.|Anh xin tự nguyện làm gối ôm.|Cho gấu theo em về nhà được không?|Một nửa chiếc bánh của anh là của em.|Đang thiếu một bé thỏ trong vòng tay.|Anh mong hôm nay có ai đó dịu dàng với em.|Nếu chưa có ai khen em xinh thì để anh.|Anh muốn được nghe chuyện hôm nay của em.|Chạm má vào đây, anh thơm cái nào.|Cất anh vào túi áo mang đi cùng nhé.|Anh thích em thêm một tí nữa rồi.|Nỗi nhớ này vị trà sữa, thêm trân châu.|Anh để một ngôi sao sáng chờ em.|Mỗi lần em ghé là một lần anh vui.|Em có muốn cùng anh ngắm trăng không?|Lại đây, anh ủ ấm hai bàn tay cho.'.split('|')
 const terms=['Bên A có trách nhiệm yêu thương, quan tâm và trân trọng Bên B.','Hai bên có quyền được ôm khi cảm thấy mệt mỏi.','Khi có chuyện buồn, hai bên được phép chia sẻ và lắng nghe nhau.','Khi giận nhau, hai bên sẽ cùng cố gắng tìm cách giải quyết.','Hai bên tôn trọng những sở thích, ước mơ và khoảng trời riêng của nhau.','Bên A tự nguyện đảm nhận chức vụ người yêu, nhiếp ảnh gia và người mua trà sữa cho Bên B.','Hai bên cùng cố gắng để tạo nên thật nhiều kỷ niệm đẹp.']
 const promiseText='Anh không hứa sẽ trở thành một người hoàn hảo, nhưng anh sẽ luôn cố gắng để trở thành một người khiến em cảm thấy được yêu thương.'
+

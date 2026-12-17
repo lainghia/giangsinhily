@@ -23,16 +23,16 @@ function noise(d=.2,v=.04,h=550){
 }
 function song(){
  if(!on||track||document.hidden)return
- let i=beat++%32,k=[261.63,293.66,329.63,392,440,493.88,523.25,587.33,659.25],n=[2,3,4,6,5,3,2,-1,1,2,3,5,4,2,1,-1,0,2,4,6,7,6,4,3,2,3,1,2,0,-1,-1,-1][i],p=sc===13||sc===20?.5:sc>=16?2**(([0,2,5,-3,7][sc%5])/12):1
- if(sc===13&&i%2===1)return
+ let i=beat++%32,k=[261.63,293.66,329.63,392,440,493.88,523.25,587.33,659.25],n=[2,3,4,6,5,3,2,-1,1,2,3,5,4,2,1,-1,0,2,4,6,7,6,4,3,2,3,1,2,0,-1,-1,-1][i],p=sc===13||sc===20||sc===29?.5:sc>=16?2**(([0,2,5,-3,7][sc%5])/12):1
+ if([13,29].includes(sc)&&i%2===1)return
  if([3,4,5,6,7].includes(sc)&&n>=0)n=(n+2)%9
  if(sc===14&&n>=0)n=[0,2,4,6,7,6,4,3][i%8]
  if(n>=0){tone(k[n]*p,2.9,.042);tone(k[n]*2*p,1,.012);if([1,8,11,12].includes(sc))tone(k[n]*3,.9,.009)}
- if(i%4===0)tone([130.8,98,110,82.4,87.3,110,98,130.8][i/4],3.6,.065)
+ if(i%4===0)tone([130.8,98,110,82.4,87.3,110,98,130.8][i/4]*(p<1?1:p),3.6,.065)
  if(sc===4||sc===12)noise(1.4,.035,300);if(sc===11&&R()<.45)noise(.12,.09,1350)
 }
 function ding(){[523,659,784,1046].forEach((h,i)=>tone(h,1,.06,i*.09))}
-const ctx=$('#dust').getContext('2d'),stars=Array.from({length:low?340:1400},()=>[R(),R(),R(),R()*6]),palette=['#ffe7b6','#ffd1e0','#fff','#fb89b6']
+const ctx=$('#dust').getContext('2d'),stars=Array.from({length:low?160:510},()=>[R(),R(),R(),R()*6]),palette=['#ffe7b6','#ffd1e0','#fff','#fb89b6']
 let W,H,last=0
 function size(){W=ctx.canvas.width=innerWidth;H=ctx.canvas.height=innerHeight}
 size();addEventListener('resize',size)
@@ -42,7 +42,7 @@ function burst(x=W/2,y=H/2,num=66,type='♥'){
 }
 function rain(type='♥'){for(let i=0;i<42;i++)particles.push({x:R()*W,y:-R()*H*.4,u:R()-.5,v:2+R()*3,life:1,c:pick(palette),s:12+R()*12,type,rain:true})}
 function frame(t){
- requestAnimationFrame(frame);if(t-last<(reduce?100:low?32:15))return
+ requestAnimationFrame(frame);if(document.hidden||t-last<(reduce?100:low?32:15))return
  let dt=Math.min(3,(t-last)/16.7);last=t;ctx.clearRect(0,0,W,H)
  let snow=[3,4,12].includes(sc)
  ctx.fillStyle='#fff4d5'

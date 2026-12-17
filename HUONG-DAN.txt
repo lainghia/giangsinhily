@@ -1,9 +1,9 @@
-THE LOVE LABYRINTH — Lạc vào thế giới của chúng mình
+THE WORLD WE BUILD TOGETHER — Thế giới mà anh muốn cùng em xây nên
 Lại Như Hiếu Nghĩa ♡ Nguyễn Thu Hoài  •  25.12.2026
 
 MỞ TRANG
 Giải nén cả thư mục. Trang dùng HTML, CSS, JavaScript và Web Audio, không có bước biên dịch. Trên máy tính mở index.html, hoặc chạy python -m http.server 8080 từ thư mục đó và truy cập http://localhost:8080. Cách thứ hai giúp trình duyệt cho phép xuất ảnh từ Canvas.
-Để xem ngoại tuyến thuận tiện, dùng bản The-Love-Labyrinth.html độc lập đi kèm ngoài ZIP. Việc sửa bản ZIP không cập nhật bản độc lập.
+Để xem ngoại tuyến thuận tiện, dùng bản The-World-We-Build-Together.html độc lập đi kèm ngoài ZIP. Việc sửa bản ZIP không cập nhật bản độc lập.
 Trên iPhone, ứng dụng Tệp hoặc cửa sổ xem trước của ứng dụng nhắn tin có thể vô hiệu JavaScript. Dùng đường dẫn web mở bằng Safari hoặc Chrome. Nhấn giữ ảnh nếu nút tải không hoạt động.
 
 CHỈNH SỬA
@@ -21,6 +21,4 @@ GitHub Pages — tạo repository, thêm nội dung đã giải nén với index
 Vercel — nhập repository bằng New Project, chọn Other, không cần build, đặt thư mục phát hành là thư mục có index.html, Deploy. Kiểm tra quyền truy cập của dự án. Mở đường dẫn bằng cửa sổ riêng tư để biết người nhận có thể truy cập hay chưa.
 Khi chia sẻ, hãy thử loa, giữ tim 3 giây, rút một lời, chuyển ảnh, lưu phiếu, ký bằng nét vẽ và tải thiệp trên điện thoại dự định sử dụng.
 
-LOVE ISLAND
-Sau mật mã, chạm tên để đến một nơi, chạm mặt đất để di chuyển, kéo ngang để xoay, chụm hai ngón để thu phóng. Khi đã phóng to, kéo để di chuyển bản đồ. Nút ◎ đặt lại góc nhìn. Mở bản đồ tròn để chọn nơi khác, giảm chuyển động hoặc tìm các cảnh cũ. Nút ? gợi ý mảnh còn thiếu. Bấm hình thỏ để mở túi.
-world.js chứa bản đồ, đường đi, túi đồ, bí mật và các đoạn kết. places.js xử lý trò chơi, world.css định dạng giao diện, world/ chứa các hình WebP. Tệp video tùy chọn ở mục video của data/config.js.
+Chọn Cùng anh chuẩn bị nhé để đến thị trấn. Sổ tay của gấu lưu tiến trình và các hoạt động phụ. Có thể đến chỗ hẹn bất kỳ lúc nào. winter.js và winter.css quản lý hành trình mới. Hãy dùng cùng trình duyệt và địa chỉ web để giữ tiến trình.
