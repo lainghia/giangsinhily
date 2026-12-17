@@ -79,10 +79,9 @@ function screening(){let a=all('select'),i=a[0].selectedIndex;wrap(a[0].value,'<
 }
 
 function oldLake(){
- wrap('Hồ điều ước','<div class="pond"><button aria-label="Cá vàng" onclick="fish()"><svg width="66" viewBox="0 0 90 50"><path fill="#ffcd57" d="M0 25Q24 -9 60 21L87 4L83 46L60 29Q25 59 0 25"/><circle cx="17" cy="22" r="4"/></svg></button></div>'+route(12,'Viết điều ước')+btn('Thả hoa đăng','floatBoat(0)')+btn('Thuyền giấy','floatBoat(1)')+btn('Ngồi cạnh gấu','floatBoat(2)'))
+ wrap('Hồ điều ước','<div class="pond"></div>'+route(12,'Viết điều ước')+btn('Thả hoa đăng','floatBoat(0)')+btn('Thuyền giấy','floatBoat(1)')+btn('Ngồi cạnh gấu','floatBoat(2)'))
  $('.pond').onclick=e=>{let r=e.currentTarget.getBoundingClientRect(),i=document.createElement('i');i.style.left=e.clientX-r.left+'px';i.style.top=e.clientY-r.top+'px';e.currentTarget.append(i);after(()=>i.remove(),1200)}
 }
-function fish(){shard(6);toast('Chúc cho cô gái mà anh yêu luôn được hạnh phúc. ♥ Tương lai')}
 function floatBoat(i){let b=document.createElement('div');b.className='boat';b.innerHTML=[icon(3),'<svg width="90" viewBox="0 0 90 60"><path fill="#fff0dd" d="M0 31L24 54H68L90 31L49 38L42 4L23 35Z"/><path fill="#f69caa" d="M0 31L48 40L24 54Z"/></svg>',pair(true)][i];$('.pond').append(b);after(()=>b.remove(),9000)}
 function observatory(n=0){
  let shapes=['♥','H','N','05.09.2026','∞']

@@ -62,12 +62,12 @@ function changeSky(n=(day.weather+1)%4){
 }
 day.lamps??=[]
 function lake(){
- stageView('Hồ trăng','Đèn trôi về phía anh','<div class="waterline"></div><svg class="constellation" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="flotilla"></div><button class="moonTouch" aria-label="Nối sao hình tim" onclick="traceHeart()"></button><button class="koi" aria-label="Cá vàng" onclick="fish()"><svg viewBox="0 0 90 45"><path d="M4 21Q26 -5 56 17Q74 22 86 4L81 23L87 40Q72 25 55 27Q25 48 4 21" fill="#ffc362"/><path d="M17 14Q26 8 37 14L29 22Z" fill="#fff3be"/><circle cx="14" cy="21" r="2"/></svg></button>',
- 'Chạm mặt hồ để gọi cá. Chạm vào trăng để nối những vì sao.',yes('Gấp một chiếc đèn','paperLamp()')+btn('Vẽ sao','starPen()')+btn('Nhật ký đèn','lampBook()'))
+ stageView('Hồ trăng','Đèn trôi về phía anh','<div class="waterline"></div><svg class="constellation" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="flotilla"></div><button class="moonTouch" aria-label="Nối sao hình tim" onclick="traceHeart()"></button>',
+ 'Chạm mặt hồ để tạo gợn sóng. Chạm vào trăng để nối những vì sao.',yes('Gấp một chiếc đèn','paperLamp()')+btn('Vẽ sao','starPen()')+btn('Nhật ký đèn','lampBook()'))
  let s=$('.set');drawLake();floatLamps()
  s.onclick=e=>{if(e.target.closest('button'))return;let [x,y]=xy(e,s)
  if(y<.52){if(day.stars.length<60){day.stars.push([100*x,100*y]);drawLake();save();tone(480+320*x)}return}
- ripple(x,y);$('.koi').style.left=clampUnit(x*100,8,81)+'%';$('.koi').style.top=clampUnit(y*100,54,89)+'%';tone(320,.7,.025)}
+ ripple(x,y);tone(320,.7,.025)}
 }
 function drawLake(){$('.constellation').innerHTML=skyLines();$('.set').classList.toggle('silk',day.stars.length>=5)}
 function starPen(){day.stars=[];drawLake();save();cue('Mỗi lần chạm lên trời, một ngôi sao sẽ sáng. Chạm trăng để ghép hình tim.')}
@@ -97,7 +97,7 @@ function foldLamp(b){
  function release(){if(!l.isConnected)return;let [x,y]=pt||[20+R()*60,63+R()*20];l.remove()
  let others=day.lamps.slice(-8)
  for(let q=0;q<45&&others.some(a=>Math.hypot((x-a.x)*.84,y-a.y)<14);q++){x=11+19*(q%5);y=55+15*(Math.floor(q/5)%3)}
- day.lamps.push({x,y,h:lampHue,note});state.wish=note;save();ding();ripple(x/100,y/100);floatLamps();cue('Anh để một ngọn đèn giống thế bên cửa sổ. Lát về nhà, em tìm thử nhé.')}
+ day.lamps.push({x,y,h:lampHue,note});state.wish=note;save();if(!D.bits.includes(6))shard(6);else ding();ripple(x/100,y/100);floatLamps();cue('Anh để một ngọn đèn giống thế bên cửa sổ. Lát về nhà, em tìm thử nhé.')}
  l.onpointerup=l.onclick=release
  },1050)
 }
