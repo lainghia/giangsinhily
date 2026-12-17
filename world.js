@@ -46,7 +46,7 @@ function shard(j){
  D.bits.push(j);D.coins+=5;save();ding();burst()
  let e=document.createElement('div');e.className='shard';e.innerHTML=obj(2,'');document.body.append(e);play(e,[{scale:0},{scale:1.3},{transform:'translate(29vw,42vh) scale(.1)'}],1500).onfinish=()=>e.remove()
  if($('.bag'))$('.bag').lastChild.textContent=D.bits.length+'/7'
- toast('♥ '+pieces[j]+' · '+['Đi lạc mà tìm thấy em, anh thấy mình lời quá.','Tim anh vẫn lỡ một nhịp mỗi khi thấy em cười.','Anh muốn nhớ cả những điều bé xíu em thích.','Em cứ là em. Có anh ở đây.','Chuyến này anh muốn ngồi cạnh em thật lâu.','Anh thích nhất phần mình được chia đôi.','Trong những điều anh ước, bao giờ cũng có em.'][j],4400)
+ toast('♥ '+pieces[j]+' · '+['Đi lạc mà tìm thấy em, anh thấy mình lời quá.','Tim anh lỡ một nhịp mỗi khi thấy em cười roii nee.','Anh muốn nhớ cả những điều bé xíu em thích.','Em cứ là em. Có anh ở đây.','Anh mong lúc vui mình có nhau, lúc gặp chuyện khó cũng có thể nói với nhau.','Có chuyện gì vui anh cũng muốn kể cho em nghe đầu tiên.','Anh mong những dự định sau này của hai đứa sẽ dần trở thành thật.'][j],4400)
 }
 function inventory(){
  pop('<h2>Túi của Bé Hoài</h2><p>'+D.coins+' xu · '+D.bits.length+' / 7 mảnh tim</p><div class="bits">'+pieces.map((n,j)=>`<button onclick="go(${targets[j]})" style="opacity:${D.bits.includes(j)?1:.48}">${obj(2,'')}${n}</button>`).join('')+'</div>'+(D.key?route(30):D.bits.length===7?yes('Ghép bảy mảnh','assemble()'):'')+'<p>'+[btn('Phiếu hẹn · '+state.won.length,'bag()'),route(17,'Hoa · '+D.flowers.length),route(22,'Trang phục'),route(8,'Ảnh · '+D.pictures.length),route(10,'Thư'),flag('key')?route(19,'Chìa khóa lâu đài'):'',flag('chest')?btn('Thư giấu trong rương','chest()'):''].sort((a,b)=>D.reverse?b.localeCompare(a):a.localeCompare(b)).join('')+'</p>'+btn('Đảo thứ tự','D.reverse=!D.reverse;save();inventory()'))
@@ -84,8 +84,8 @@ function hidden(){gateway('Căn phòng sau tranh',[['Lấy chìa khóa','mark("k
 function rabbitHome(){gateway('Nhà của một bé thỏ',[['Mở tủ gỗ',33],['Đổi váy',22]],animal(2))}
 function tunnel(){gateway('Cuối đường hầm có ánh đèn',[['Theo ánh đèn',20],['Quay về vườn',17]],pair())}
 function house(){gateway('Căn nhà Giáng sinh',[['Phòng khách',11],['Bếp',21],['Phòng ngủ','bed()'],['Ban công',24],['Gác mái','chest()'],['Sân vườn',17]],pair())}
-function bed(){wrap('Ngủ ngon, em bé',pic(art('d8'),'dreamPic')+btn('Đắp chăn','go(11)')+btn('Nghe hộp nhạc','lullaby()'))}
-function chest(){if(!flag('key'))return pop(obj(0)+'<p>Chìa khóa ở sau bức tranh trong rạp phim.</p>'+route(20));mark('chest');pop('<h2>Thư trên gác mái</h2><p>Anh để dành cho em một cuộc gọi giữa những vì sao. Tìm cả bông hoa vàng và chòm sao trên đồi để nghe máy nhé.</p>'+(secretReady()?route(34):route(24)))}
+function bed(){wrap('Ngủ ngon nha em bé cụa anh',pic(art('d8'),'dreamPic')+btn('Đắp chăn','go(11)')+btn('Nghe hộp nhạc','lullaby()'))}
+function chest(){if(!flag('key'))return pop(obj(0)+'<p>Chìa khóa ở sau bức tranh trong rạp phim.</p>'+route(20));mark('chest');pop('<h2>Thư trên gác mái</h2><p>Anh có một cuộc gọi bất ngờ cho em. Tìm cả bông hoa vàng và chòm sao trên đồi để nghe máy nhé.</p>'+(secretReady()?route(34):route(24)))}
 function lullaby(){if(!on)music(true);[523,659,784,880,784,659,587,523].forEach((f,i)=>tone(f,1.8,.055,i*.36))}
 function moon(){gateway('Khi em nhớ anh',[['Nhớ anh','emergency()'],['Tủ thư',10],['Ôm từ xa',4],['Hộp nhạc','lullaby()'],['Ngủ ngon','bed()']],'<div class="swing" onclick="toast(pick(miss));lullaby()">'+pair(true)+'</div>')}
 function crystal(){wrap('Trái tim của anh','<button class="gem" onclick="go(13)">'+obj(0)+D.seen.map((n,i)=>`<img style="transform:rotate(${i*360/D.seen.length}deg) translateY(-112px)" src="${art(n<=25?n-17:n===26?'d0':'map')}">`).join('')+'</button><p>'+D.seen.length+' nơi mình đã đi qua</p>'+yes('Mở thư của anh','go(13)')+btn('Ghép mảnh tim','inventory()')+(D.key?route(30):'')+(secretReady()?route(34):''))}
@@ -98,5 +98,6 @@ function spinDream(){play($('.dreamPic'),[{},{transform:'perspective(600px) rota
 function dreamEnd(){mark('dream');fireHeart();wrap('Những ngày sau này',pair(true)+'<p>Anh chẳng biết tương lai sẽ như thế nào. Nhưng nếu được phép mong ước…</p><p>Anh mong trong những ngày bình thường nhất của mình vẫn luôn có em.</p>'+route(15,'Xem phim của chúng mình'))}
 function callLove(){show('<h2>Hết thật rồi…</h2>','','closing');after(()=>{show(animal()+'<h1>Anh người yêu</h1><p>Đang gọi cho Bé Hoài…</p>'+yes('Nghe máy','answerLove()')+route(16,'Để sau'),'');if(on)lullaby()},1600)}
 function answerLove(){show((C.voice?'<audio controls autoplay src="'+C.voice+'"></audio>':animal(0)+'<p>Hoài ơi, cho anh xin một phút để nói là… anh nhớ em.</p>')+btn('Kết thúc cuộc gọi','lastSecret()'),'')}
-function lastSecret(){mark('call');show(pic('images/couple/2.webp','planetEnd')+'<p>Chúc mừng em đã khám phá hết thế giới của anh.</p><p>Nhưng có một nơi mà em vẫn chưa khám phá hết đâu…</p><button onclick="this.textContent=\'Là tình yêu anh dành cho em. Vì cái này thì chẳng có điểm kết thúc đâu, em bé ạ.\';fireHeart()">'+obj(2,'mini')+'</button>','')}
+function lastSecret(){mark('call');show(pic('images/couple/2.webp','planetEnd')+'<p>Chúc mừng em đã khám phá hết thế giới của anh.</p><p>Nhưng có một nơi mà em vẫn chưa khám phá hết đâu…</p><button onclick="this.textContent=\'Là tình yêu anh dành cho em. Vì cái này thì chẳng có điểm kết thúc đâuem bé ạ hehehe\';fireHeart()">'+obj(2,'mini')+'</button>','')}
+
 

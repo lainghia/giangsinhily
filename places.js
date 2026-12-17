@@ -58,7 +58,7 @@ function catching(){
 }
 function ride(){wrap('Lên cao cùng anh','<div class="cabinRide">'+pair(true)+'</div><h2 id="skyline"></h2>'+route(18));play($('.cabinRide'),[{translate:'0 120px',scale:.5},{}],3100);after(()=>{$('#skyline').textContent='I LOVE YOU HOÀI';fireHeart();shard(1)},3100)}
 function cinema(){
- wrap('Rạp phim hai người','<button class="portrait" onclick="go(31)">'+pic('images/couple/1.webp')+'</button><div class="ticketForm">'+[['Vé','Phim của hai đứa','Gấu gặp thỏ'],['Ghế đôi','A05','B09','C26'],['Ăn nhẹ','Bắp bơ','Chocolate'],['Nước','Trà sữa','Soda']].map(([n,...a])=>'<label>'+n+' <select>'+a.map(s=>'<option>'+s+'</option>').join('')+'</select></label>').join('')+'</div>'+yes('Vào rạp','screening()'))
+ wrap('Rạp phim','<button class="portrait" onclick="go(31)">'+pic('images/couple/1.webp')+'</button><div class="ticketForm">'+[['Vé','Phim của hai đứa','Gấu gặp thỏ'],['Ghế đôi','A05','B09','C26'],['Ăn nhẹ','Bắp bơ','Chocolate'],['Nước','Trà sữa','Soda']].map(([n,...a])=>'<label>'+n+' <select>'+a.map(s=>'<option>'+s+'</option>').join('')+'</select></label>').join('')+'</div>'+yes('Vào rạp','screening()'))
 }
 function screening(){
  const a=all('.ticketForm select'),i=a[0].selectedIndex
@@ -79,7 +79,7 @@ function screening(){
   return
  }
  if(on)lullaby()
- if(i===1){let p=$('.meetMovie');p.insertAdjacentHTML('beforeend','<p>Giữa một mùa đông thật rộng…</p>');after(()=>{p.style.backgroundImage='url('+bg(1)+')';$('.meetMovie p').textContent='Gấu tìm thấy một đôi tai trắng.'},2600);after(()=>{p.style.backgroundImage='url('+bg(0)+')';$('.meetMovie .pair').classList.add('hug');$('.meetMovie p').textContent='Và từ ấy, mùa đông có hai đứa.';rain()},5500)}
+ if(i===1){let p=$('.meetMovie');p.insertAdjacentHTML('beforeend','<p>Hồi ấy có một chú gấu đang đi một mình…</p>');after(()=>{p.style.backgroundImage='url('+bg(1)+')';$('.meetMovie p').textContent='Rồi một hôm, gấu gặp được thỏ.'},2600);after(()=>{p.style.backgroundImage='url('+bg(0)+')';$('.meetMovie .pair').classList.add('hug');$('.meetMovie p').textContent='Từ hôm đó, gấu có thêm một người để thương và để nhớ.';rain()},5500)}
 }
 
 function oldLake(){
@@ -101,8 +101,8 @@ function observatory(n=0){
 }
 function zoomStars(v){$('#scope').style.scale=v}
 function station(i=0){
- let nights=['05.09.2026 · Ngày đầu yêu','14.12.2026 · 100 ngày','25.12.2026 · Noel đầu tiên','05.03.2027 · Nửa năm','05.09.2027 · Một năm']
- wrap('Chuyến tàu thời gian','<div class="train" style="background-image:url('+[art(0),bg(1),bg(2),art(6),bg(0)][i]+')">'+pair()+'</div><div class="railTicket">'+B+' ♡ '+A+'<br>05/09/2026 → Những ngày tháng sau này</div><p>'+nights[i]+'</p><p>'+['Nơi chuyến đi bắt đầu.','Một trăm ngày có em.','Anh mong được đón Noel cùng em.','Anh mong cùng em ngắm hoa mùa xuân.','Mình cùng viết tiếp một năm nữa nhé?'][i]+'</p>'+choice(['Khởi hành','100 ngày','Noel','Nửa năm','Một năm'],'station')+route(3,'Đồng hồ tình yêu'));noise(.6);if(i===4)shard(4)
+ let nights=['05.09.2026 · Ngày đầu yêu','14.12.2026 · 100 ngày','25.12.2026 · Noel đầu tiên','05.09.2027 · Một năm','05.09 · Nhiều năm']
+ wrap('Chuyến tàu thời gian','<div class="train" style="background-image:url('+[art(0),bg(1),bg(2),art(6),bg(0)][i]+')">'+pair()+'</div><div class="railTicket">'+B+' ♡ '+A+'<br>05/09/2026 → Những ngày tháng sau này</div><p>'+nights[i]+'</p><p>'+['Nơi chuyến đi bắt đầu.','Một trăm ngày có em.','Anh mong được đón Noel cùng em.','Anh mong cùng em ngắm hoa mùa xuân.','Mình cùng viết tiếp những ngày tháng sau này nha ️'][i]+'</p>'+choice(['Khởi hành','100 ngày','Noel','Một năm','Nhiều năm'],'station')+route(3,'Đồng hồ tình yêu'));noise(.6);if(i===4)shard(4)
 }
 const maze=['00010000000','11010111110','00000100100','01110101101','00010100001','11011111010','01000001000','01101101110','00001000010','01111011010','00000010000']
 let loc=0
@@ -126,9 +126,10 @@ function hintMaze(){let n=pathMaze(loc,120)[1];if(n!=null)$('#maze').children[n]
 function moveMaze(i){let v=loc+[-1,-11,11,1][i];if(pathMaze(loc,v).length===2)walkMaze(v)}
 function walkMaze(v){let a=pathMaze(loc,v);if(a.length<2)return;loc=a[1];D.loc=loc;noise(.12);save()
  if([6,44,77,115].includes(loc)&&!flag('loot'+loc)){mark('loot'+loc);toast(pick(miss))}
- if(loc===120){D.loc=0;save();wrap('Tìm thấy anh rồi!',pair(true)+'<p>Dù có đi lạc bao nhiêu lần, anh vẫn muốn tìm đường về phía em.</p>'+route(26,'Đi lại')+route(4,'Ôm anh'));shard(0);return}renderMaze()
+ if(loc===120){D.loc=0;save();wrap('Tìm thấy anh rồi!',pair(true)+'<p>Anh dễ lạc đường nhắm…nên em luôn nắm tay anh nhooooo</p>'+route(26,'Đi lại')+route(4,'Ôm anh'));shard(0);return}renderMaze()
 }
 document.addEventListener('keydown',e=>{let i=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].indexOf(e.key);if(i>=0&&$('#maze')&&!modal.open){e.preventDefault();moveMaze(i)}})
+
 
 
 

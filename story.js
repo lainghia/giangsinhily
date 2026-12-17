@@ -16,7 +16,7 @@ function pet(el,e){
  tone(bun?920:420,.29);tone(bun?1130:670,.28,.06,.11)
  play(el,[{}, {rotate:'-10deg',translate:'0 -13px',filter:'sepia(.4) saturate(1.8)'},{}])
  if(!bun&&clicks>=4){clicks=0;pop(animal()+obj(5)+'<p>Hoa cho cô gái kiên trì nhất vũ trụ!</p>');return}
- if(special&&!bun){noise();toast('Hắt… xì! Ai cù mũi anh thế?')}
+ if(special&&!bun){noise();toast('Hắt… xì! Ai cù léc anh thế?')}
  else if(!modal.open)toast(bun?'Tai thỏ nóng lên rồi kìa…':pick(miss))
  burst(e.clientX,e.clientY,12)
 }
@@ -53,35 +53,35 @@ const heading=(s,small=titles[sc])=>`<div class="label">${small}</div><h1>${s}</
 let noCount=0
 function originalIntro(){
  noCount=0
- show(`<h1>Lạc vào thế giới của chúng mình</h1><div class="stage">${animal(0)}<div class="speech">Ơ…</div></div><div class="label"><svg width="14" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="12" height="10" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 12v3"/></svg>Khu vực bảo mật cấp độ trái tim</div><div class="ask">Bạn có phải là ${heroName},<br>em bé đáng yêu nhất của Hiếu Nghĩa không?</div><div id="choices">${yes('<b>♥</b> Dạ đúng là emmmm!','accept()')}${btn('Không phải đâu','decline(this)')}</div>${returning&&state.page?'<button class="next" onclick="resumeTrip()">Đọc tiếp từ lần trước　→</button>':''}`,'','hero')
+ show(`<h1>Lạc vào thế giới của chúng mình</h1><div class="stage">${animal(0)}<div class="speech">Ơ…</div></div><div class="label"><svg width="14" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="12" height="10" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 12v3"/></svg>Khu vực siuu bảo mật :v</div><div class="ask">Bạn có phải là ${heroName},<br>em bé đáng yêu nhất của Híu Nghíaa không?</div><div id="choices">${yes('<b>♥</b> Dạ đúng là emmmm!','accept()')}${btn('Không phải đâu','decline(this)')}</div>${returning&&state.page?'<button class="next" onclick="resumeTrip()">Đọc tiếp từ lần trước　→</button>':''}`,'','hero')
  after(()=>{if(!noCount)$('.speech').textContent=returning?'Ơ, em lại nhớ anh rồi à?':'Cuối cùng em cũng đến rồi à?'},750)
  after(()=>{if(!noCount)$('.speech').textContent='Anh chờ em mãi đấyyyy!'},3400)
 }
 function decline(el){
- noCount=noCount%3+1;$('.speech').textContent=['','Ơ kìa, anh nhận nhầm người yêu à?','Em suy nghĩ kỹ lại xem nào…','Thế người yêu anh đâu mất rồi?'][noCount]
+ noCount=noCount%3+1;$('.speech').textContent=['','Ơ kìa, anh nhận nhầm người yêu à?','Em suy nghĩ kỹ lại xem nào…','Người yêu anh đâu mất rồi? Tuất à?????'][noCount]
  el.style.translate=noCount===1?'-25px 40px':'';el.style.scale=noCount===2?.84:1
  $('.bear img').src=ch(noCount===1?1:0);$('.bear').style.rotate=noCount*5+'deg';$('.bear').classList.toggle('sleep',noCount===3);tone(290/noCount)
  if(noCount===2)$('.bear').insertAdjacentHTML('beforeend','<span id="tear"></span>')
  if(noCount===3){$('#choices').innerHTML=yes('Cho em chọn lại','go(0)')+btn('Không phải đâu','rest()')}
 }
 function accept(){
- noCount=4;$('#tear')?.remove();$('.bear').classList.remove('sleep');if(!ac)music(true);ding();burst();$('.bear').classList.add('jump');$('.speech').textContent='Xác nhận thành công!';$('#choices').innerHTML='<p>Đúng là em bé mà anh thích nhất thế giới rồi!</p>';after(()=>go(1),2000)
+ noCount=4;$('#tear')?.remove();$('.bear').classList.remove('sleep');if(!ac)music(true);ding();burst();$('.bear').classList.add('jump');$('.speech').textContent='Xác nhận thành công!';$('#choices').innerHTML='<p>Đúng là công chúa nhỏ của anh roàiiiiiii!</p>';after(()=>go(1),2000)
 }
 function lock(){
- show(heading('Có một ngày mà anh muốn nhớ mãi…')+obj(0)+'<p>Em còn nhớ ngày chúng mình bắt đầu yêu nhau không?</p><form onsubmit="unlock();return false"><input aria-label="Ngày yêu nhau" placeholder="DD / MM / YYYY" maxlength="10" inputmode="numeric" autocomplete="off"><button class="btn yes">Mở khóa ♡</button></form><p id="hint" role="status"></p><button onclick="$(\'#hint\').textContent=\'Ngày mùng 5 tháng 9 năm 2026, em bé ơi!\'">Cho em một gợi ý nhé?</button>','')
+ show(heading('Có một ngày mà anh muốn nhớ mãi…')+obj(0)+'<p>Em còn nhớ ngày chúng mình bắt đầu yêu nhau hong?</p><form onsubmit="unlock();return false"><input aria-label="Ngày yêu nhau" placeholder="DD / MM / YYYY" maxlength="10" inputmode="numeric" autocomplete="off"><button class="btn yes">Mở khóa ♡</button></form><p id="hint" role="status"></p><button onclick="$(\'#hint\').textContent=\'Ngày mùng 5 tháng 9 năm 2026, em bé ơi!\'">Cho em một gợi ý nhé?</button>','')
 }
 function unlock(){
  if($('input').value.trim().replace(/[-/]/g,'')!==date.replaceAll('.','')){
  $('#hint').innerHTML=animal()+'<br>Ơ kìa, anh tưởng em nhớ chứ… Cho em thêm một cơ hội đó!';play($('.obj'),[{}, {translate:'-15px'},{translate:'15px'},{}],350);tone(180);return}
- ding();burst(W/2,H*.6,low?100:500);show(obj(2)+'<h1>'+date+'</h1><p>Ngày mà thế giới của anh có thêm một người đặc biệt.</p>','Đến thị trấn của mình')
+ ding();burst(W/2,H*.6,low?100:500);show(obj(2)+'<h1>'+date+'</h1><p>Ngày mà thế giới của anh có thêm một người đặc biệt ♥️.</p>','Đến thị trấn của mình')
 }
 const planets=['Kỷ niệm','Nỗi nhớ','Hạnh phúc','Cái ôm','Tương lai']
 function space(){
  let lines=['Người ta nói vũ trụ này rộng lớn lắm.','Có hàng tỷ ngôi sao.','Có hàng tỷ người.','Vậy mà chẳng hiểu sao…','Cả thế giới của anh lại vừa vặn trong một người.','Người ấy tên là '+B+'.',C.greeting]
- show(heading('Trong vũ trụ của anh,<br>có một nàng <em>Thu Hoài.</em>','A little universe for my love')+'<canvas class="heart"></canvas><p class="fine">Kéo để xoay trái tim · Chạm vào một hành tinh</p><p id="lines">'+lines[0]+'</p><div class="planets">'+planets.map((s,i)=>`<button onclick="secret(${i})" style="filter:hue-rotate(${i*42}deg)">${obj(3,'')}${s}</button>`).join('')+'</div>','Xem đồng hồ của hai đứa')
+ show(heading('Trong vũ trụ của anh,<br>có một <em>công chúa nhỏ…</em>','A little universe for my love')+'<canvas class="heart"></canvas><p class="fine">Kéo để xoay trái tim · Chạm vào một hành tinh</p><p id="lines">'+lines[0]+'</p><div class="planets">'+planets.map((s,i)=>`<button onclick="secret(${i})" style="filter:hue-rotate(${i*42}deg)">${obj(3,'')}${s}</button>`).join('')+'</div>','Xem đồng hồ của hai đứa')
  heart($('.heart'));lines.slice(1).forEach((s,i)=>after(()=>{$('#lines').textContent=s;play($('#lines'),[{opacity:0},{}])},(i+1)*2700))
 }
-function secret(i){pop(obj(3)+'<h2>'+planets[i]+'</h2><p>'+['Ngày '+date+' là ngôi sao đầu tiên trên bản đồ của hai đứa.','Ở đây một phút xa em dài bằng một vòng quanh Mặt Trời.','Anh đặt tên hành tinh này theo tiếng cười của em.','Trọng lực ở đây kéo em thẳng vào lòng anh.','Còn nhiều khoảng trống cho những nơi mình sẽ đi cùng nhau.'][i]+'</p>');ding()}
+function secret(i){pop(obj(3)+'<h2>'+planets[i]+'</h2><p>'+['Ngày '+date+' là ngôi sao đầu tiên trên bản đồ của hai đứa.','Ở đây một phút xa em dài bằng một vòng quanh Mặt Trời.','Nhìn em cười là anh cũng thấy vui theo.','Trọng lực ở đây kéo em thẳng vào lòng anh.','Anh còn nhiều nơi muốn đi, nhiều việc muốn làm cùng em lắm.'][i]+'</p>');ding()}
 const startDate=Date.parse(C.start+'T00:00:00+07:00')
 function clockScene(){
  show(heading('Chúng mình đã cùng nhau đi qua…','Nghĩa ♡ Hoài')+'<div class="swing">'+pair()+'</div><button class="time" onclick="toast(pick(miss))">'+['ngày','giờ','phút','giây'].map(t=>'<span><b></b>'+t+'</span>').join('')+'</button><p>Từng ấy thời gian vẫn chưa đủ để anh hết thích em.</p><p>Và anh mong chiếc đồng hồ này sẽ còn chạy thật lâu, thật lâu nữa.</p>'+btn('Những cột mốc của mình','milestones()'),'Chạy về phía anh')
@@ -99,4 +99,5 @@ addEventListener('resize',skyChange)
 document.addEventListener('pointermove',e=>{
  if(!reduce&&e.pointerType==='mouse'&&!window.ondeviceorientation&&backs[sc]===0)$('#sky').style.transform='scale(1.025) translate('+((e.clientX/W-.5)*1.5)+'%,'+((e.clientY/H-.5)*1.5)+'%)'
 })
+
 

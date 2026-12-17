@@ -42,7 +42,7 @@ async function saveFlowers(){
  let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));await img.decode()
  let cv=document.createElement('canvas');cv.width=1080;cv.height=1350
  const c=cv.getContext('2d');c.fillStyle='#fff4ea';c.fillRect(0,0,1080,1350);c.fillStyle='#853551';c.textAlign='center';c.font='italic 66px Play';c.fillText(B,540,116);c.drawImage(img,40,104)
- c.font='34px N';let lines=[''];for(let word of (day.bundle.note||'Tặng em một chút mùa xuân.').split(' ')){if(c.measureText(lines.at(-1)+word).width>940&&lines.at(-1))lines.push('');lines[lines.length-1]+=word+' '}
+ c.font='34px N';let lines=[''];for(let word of (day.bundle.note||'Tặng iem bé cụa anhhhh').split(' ')){if(c.measureText(lines.at(-1)+word).width>940&&lines.at(-1))lines.push('');lines[lines.length-1]+=word+' '}
  lines.forEach((l,i)=>c.fillText(l,540,1225+i*43,960));downloadGift(cv)
 }
 function downloadGift(c){let a=document.createElement('a');a.download='Thu-Hoai.png';a.href=c.toDataURL();a.click();pop(pic(a.href)+'<p>Em cũng có thể nhấn giữ ảnh để lưu.</p>')}
@@ -120,3 +120,4 @@ function iceCake(c,k,card){
  let lines=[k.note];if(k.note.length>15){let n=k.note.lastIndexOf(' ',Math.ceil(k.note.length/2)+2);if(n<5)n=Math.ceil(k.note.length/2);lines=[k.note.slice(0,n),k.note.slice(n).trim()]}
  lines.forEach((l,j)=>g.fillText(l,360,(k.shape===3?327:k.shape>=4?414:368)+42*(j-(lines.length-1)/2),k.shape===3?224:284));g.restore()
 }
+

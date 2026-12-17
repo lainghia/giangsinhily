@@ -4,7 +4,7 @@ function drawers(){
 function openDrawer(el,i){
  noise(.5);play(el,[{},{translate:'0 9px',scale:1.06},{}])
  let s=Object.keys(letters)[i]
- after(()=>pop('<h2>Khi em '+s+'</h2><p style="text-align:left;line-height:1.8">'+letters[s].replaceAll('\n','\n\n')+'</p><i>Thương em, Nghĩa ♡</i>'),300)
+ after(()=>pop('<h2>Khi em '+s+'</h2><p style="text-align:left;line-height:1.8">'+letters[s].replaceAll('\n','<br><br>')+'</p><i>'+(i<4?'Yêu em, Hiếu Nghĩa ♡':'Thương em, Nghĩa ♡')+'</i>'),300)
 }
 function home(){
  show(heading('Nhà của hai đứa','Đêm Giáng sinh')+`<div id="room">
@@ -32,8 +32,8 @@ function draggable(el,action){
 }
 function msg(s){$('#roomMsg').textContent=s}
 function lights(){$('#room').classList.toggle('dim');tone(430,.25)}
-function fire(el){el.classList.toggle('lit');noise(.7,.4,800);msg('Ngồi sát anh thêm một chút cho ấm nhé.')}
-function curtains(){$('#room').classList.toggle('closed');noise(.7);msg('Ngoài kia tuyết rơi, còn trong này có em.')}
+function fire(el){el.classList.toggle('lit');noise(.7,.4,800);msg('Lạnh hong em? Lại gần anh nào.')}
+function curtains(){$('#room').classList.toggle('closed');noise(.7);msg('Mình ngồi trong nhà ngắm tuyết một lát nhé.')}
 function decorate(){
  let f=$('#fairy')
  f.innerHTML=f.innerHTML?'':Array.from({length:15},(_,i)=>`<i style="left:${i*7}%;top:${5+4*Math.sin(i*.75)}%;animation-delay:-${i*.2}s"></i>`).join('')
@@ -42,7 +42,7 @@ function decorate(){
 function blanket(){
  let sleep=$('#cover').classList.toggle('covered')
  $('#room .pair').classList.toggle('hug',sleep);all('#room .animal').forEach(e=>e.classList.toggle('sleep',sleep));noise()
- msg(sleep?'Sau này, anh cũng muốn có những buổi tối bình yên như thế này cùng em.':'Dậy thôi em bé, mình ngắm tuyết nào!')
+ msg(sleep?'Sau này, anh cũng muốn có những buổi tối bình yên như thế này cùng em.':'Em bé dậy nào, tuyết rơi rồi kìa!')
 }
 function pillow(){
  play($('#pillow'),[{},{translate:'-140% -120%',rotate:'120deg'},{translate:'-320% -60%',rotate:'300deg'},{}],1200)
@@ -101,7 +101,7 @@ function bye(){
 }
 function finale(){
  $('.paw')?.remove()
- ding();fireHeart();show('<div class="label">I LOVE YOU</div><h1>'+heroName+'</h1><canvas class="heart"></canvas><p>Không chỉ hôm nay.<br>Không chỉ vào ngày Giáng sinh.<br>Mà còn trong thật nhiều ngày bình thường sau này nữa.</p><h2 id="forever"></h2><button class="next" onclick="go(15)">Một điều cuối nữa　→</button>','')
+ ding();fireHeart();show('<div class="label">I LOVE YOU</div><h1>'+heroName+'</h1><canvas class="heart"></canvas><p>Anh mong em nhớ điều này cả vào những ngày chẳng có dịp đặc biệt nào: anh thương em nhiều lắm.</p><h2 id="forever"></h2><button class="next" onclick="go(15)">Một điều cuối nữa　→</button>','')
  heart($('.heart'),true);for(let i=0;i<12;i++)after(()=>burst(W*(.1+.8*R()),H*(.15+.52*R()),100,''),i*550)
  after(()=>{$('#forever').innerHTML='Nghĩa ♡ Hoài<br><small>'+date+' — ∞</small>'},3800)
 }
@@ -125,4 +125,5 @@ function filmSchedule(){clearTimeout(filmTimer);if(filmPlaying&&[15,20].includes
 function filmSelect(i){filmIndex=i;filmRender();filmSchedule()}
 function filmStep(n){filmSelect((filmIndex+n+C.memories.length)%C.memories.length)}
 function filmToggle(){filmPlaying=!filmPlaying;if(filmPlaying&&filmIndex===C.memories.length-1)filmIndex=0;filmRender();filmSchedule()}
+
 

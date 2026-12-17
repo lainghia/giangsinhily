@@ -15,13 +15,13 @@ function meet(){
 }
 function reactTo(i){
  let el=$('.together .bear')
- $('#reply').innerHTML=(i===3?obj(5,'mini')+obj(4,'mini'):i===4?obj(4,'mini'):'')+['Ôm rồi là không cho buông đâu đấy!','Hệ thống Hiếu Nghĩa đã ngừng hoạt động vì quá hạnh phúc.','Ngoan thế này được xoa thêm lần nữa không em?','Anh xin lỗi em bé màaaa!','Dạ, có ngay một ly thêm thật nhiều trân châu!'][i]
+ $('#reply').innerHTML=(i===3?obj(5,'mini')+obj(4,'mini'):i===4?obj(4,'mini'):'')+['Ôm rồi là không cho buông đâu đấy!','Hệ thống Hiếu Nghĩa đã ngừng hoạt động vì quá hạnh phúc.','Ngoan thế này được xoa thêm lần nữa hong zạa','Anh xin lỗi em bé màaaa!','Dạ, có ngay một ly thêm thêm nhiều kem ạ!'][i]
  play(el,[{},...[[{translate:'25px',rotate:'20deg'}],[{filter:'saturate(2.8)'},{filter:'saturate(3)'},{rotate:'-88deg'}],[{scale:'1 .82'},{scale:'1 .99'},{scale:'1 .83'}],[{translate:'-70vw'},{translate:'-70vw'}],[{translate:'0 -35px'}]][i],{}],i===1?3200:1200);burst()
 }
 function jar(){
  show(heading('111 điều anh thích ở em','111 reasons why I love you')+'<button aria-label="Rút trái tim" onclick="draw(1)">'+obj(1)+'</button><p>111 ngày từ khi mình yêu nhau đến Giáng sinh đầu tiên. Mỗi ngày, anh cất vào đây một điều.</p>'+yes('Rút một lời','draw(1)')+btn('Rút 5 lời','draw(5)')+'<p><button id="history" onclick="historyList()">Xem lại · '+state.read.length+'/111</button></p>','Đo thử tình yêu')
 }
-function notes(ids){return ids.map(i=>'<p class="fine">♡　'+(i+1)+' / 111</p><p>'+reasons[i]+'</p>').join('')}
+function notes(ids){return ids.map(i=>'<p class="fine">♡　'+(i+1)+' / 111</p><p>'+reasons[i].replaceAll('\n','<br>')+'</p>').join('')}
 function historyList(){pop('<h2>Những lời đã mở</h2>'+(notes([...state.read].reverse())||'<p>Em rút một trái tim trước nhé.</p>'))}
 function draw(n){
  let list=reasons.map((_,i)=>i).filter(i=>!state.read.includes(i)),ids=[]
@@ -35,7 +35,7 @@ function meter(){
  show(heading('Em có muốn biết anh yêu em bao nhiêu không?')+'<div class="machine"><div id="reading">0%</div><button class="hold" aria-label="Giữ ba giây">'+obj(2,'')+'</button><p>Đặt tay lên tim và giữ 3 giây</p></div><p class="fine">Chỉ là trò chơi thôi, máy không đọc dấu vân tay đâu.</p>')
  let prev=-1
  hold($('.hold'),f=>{let n=Math.floor(f*10);if(n===prev)return;prev=n;$('#reading').textContent=[0,10,30,70,99,100,150,500,999,9999,9999][n]+'%';$('.machine').classList.toggle('shake',n>5);tone(240+n*72,.38)},()=>{
- noise(.6,.35);$('.machine').innerHTML='<h2>ERROR 143</h2>Không thể đo được!<p>Lượng tình yêu của Hiếu Nghĩa dành cho '+B+' đã vượt quá giới hạn cho phép.</p>'+animal()+'<p>Thôi chịu rồi, máy nào đo nổi!</p>';after(()=>{$('.machine h2').textContent='∞';ding();rain()},2300)})
+ noise(.6,.35);$('.machine').innerHTML='<h2>ERROR 143</h2>Không thể đo được!<p>Lượng tình yêu của Hiếu Nghĩa dành cho '+B+' đã vượt quá giới hạn cho phép.</p>'+animal()+'<p>Thôi chịu rồi, máy nào đo nổi chờiiii</p>';after(()=>{$('.machine h2').textContent='∞';ding();rain()},2300)})
 }
 let toys=[],busy=false
 const toySrc=i=>i===2?ch(1):i===7?ch(2):deco([4,7,2,5,6,2,7,2,3,12][i])
@@ -88,7 +88,7 @@ function clearPen(){signed=false;$('#sign').width=800;$('#sign').style.pointerEv
 function seal(){
  if(!signed)return toast('Em vẽ một nét vào ô trước nhé.')
  $('#sign').style.pointerEvents='none';$('.pair').classList.add('hug');rain();ding()
- $('#stamp').innerHTML='<div class="seal">♥</div><p>Xác nhận thành công! Hiếu Nghĩa chính thức được em Hoài tiếp tục yêu thương!</p>'+yes('Lưu hợp đồng PNG','downloadCard(-2)')
+ $('#stamp').innerHTML='<div class="seal">♥</div><p>Xác nhận thành công!</p>'+yes('Lưu hợp đồng PNG','downloadCard(-2)')
 }
 async function downloadCard(i){
  let c=document.createElement('canvas'),g=c.getContext('2d'),end=i===-1,pact=i===-2,ticket=i>=0
@@ -108,4 +108,5 @@ async function downloadCard(i){
  if(!modal.open)pop(pic(a.href)+'<p>Nếu máy chưa tải, em nhấn giữ ảnh để lưu nhé.</p>');else $('section').insertAdjacentHTML('beforeend',pic(a.href))
  }catch{if(modal.open)modal.close();toast('Trình duyệt chặn xuất ảnh. Em thử mở bằng Safari hoặc Chrome nhé.')}
 }
+
 

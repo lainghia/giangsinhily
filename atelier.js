@@ -32,7 +32,7 @@ function renderPlot(i){
 function basketCount(){$('.harvest').textContent=day.beds.filter(x=>x?.s===3).length+' đang nở · Giỏ '+day.basket.length}
 function toolMode(n){
  mode=['seed','water','cut'][n];all('.tools .btn').forEach((b,i)=>b.classList.toggle('yes',i===n))
- cue(['Kéo trên đất để gieo '+varieties[species].toLowerCase()+'. Chạm tên hoa để đổi hạt.','Lướt bình trên các mầm cây. Mỗi lượt tưới, cây lớn thêm một chút.','Lướt qua những bông đã nở để hái. Anh giữ giỏ cho em.'][n])
+ cue(['Kéo trên đất để gieo '+varieties[species].toLowerCase()+'. Chạm tên hoa để đổi hạt.','Lướt bình trên các mầm cây. Mỗi lượt tưới, cây lớn thêm một chút.','Lướt qua những bông đã nở để hái. Anh sẽ giữ giỏ cho iem.'][n])
 }
 function chooseSeed(){pop('<h2>Hôm nay mình trồng gì?</h2><div class="packs">'+varieties.map((n,i)=>'<button onclick="pickSeed('+i+')">'+flower(i)+n+'</button>').join('')+'</div>')}
 function pickSeed(k){species=k;modal.close();$('.tools button').textContent='Hạt · '+varieties[k];toolMode(0)}
@@ -71,7 +71,7 @@ function lake(){
 }
 function drawLake(){$('.constellation').innerHTML=skyLines();$('.set').classList.toggle('silk',day.stars.length>=5)}
 function starPen(){day.stars=[];drawLake();save();cue('Mỗi lần chạm lên trời, một ngôi sao sẽ sáng. Chạm trăng để ghép hình tim.')}
-function traceHeart(){day.stars=[[50,45],[22,24],[24,12],[39,9],[50,17],[61,9],[76,12],[78,24],[50,45]];drawLake();save();mark('stars');shard(3);cue('Có những lúc anh chẳng cần đi đâu xa. Chỉ cần được ngồi cạnh em như thế này là đủ rồi.')}
+function traceHeart(){day.stars=[[50,45],[22,24],[24,12],[39,9],[50,17],[61,9],[76,12],[78,24],[50,45]];drawLake();save();mark('stars');shard(3);cue('Anh thích những lúc hai đứa chẳng phải làm gì đặc biệt, chỉ cần được ngồi cạnh nhau như thế này.')}
 function ripple(x,y){transient($('.set'),'<b class="ringlet" style="left:'+x*100+'%;top:'+y*100+'%"></b>',1400)}
 function floatLamps(){
  let f=$('.flotilla');f.innerHTML=day.lamps.slice(-9).map((v,j)=>'<button class="lotus" style="left:'+v.x+'%;top:'+v.y+'%;width:'+(v.y*.23)+'%;animation-delay:-'+j*.75+'s;--h:'+v.h+'deg" aria-label="Đèn '+(j+1)+'">'+item(6)+item(6)+'</button>').join('')
@@ -86,7 +86,7 @@ function paperLamp(){
 let lampHue=0
 function lampColor(i){lampHue=[0,-60,45][i];$('.paperLotus').style.filter='hue-rotate('+lampHue+'deg)'}
 function foldLamp(b){
- let note=$('dialog textarea').value.trim()||'Mong cho hai đứa mình luôn có thời gian ngồi cạnh nhau.'
+ let note=$('dialog textarea').value.trim()||'Mong hai đứa luôn yêu thương và có thời gian dành cho nhau.'
  b.disabled=true;$('.paperLotus').classList.add('folded');noise(.48);play($('.paperLotus'),[{transform:'perspective(500px) rotateX(70deg)'},{transform:'rotateY(90deg)'},{}],650)
  after(()=>{if(!modal.open||!b.isConnected)return;modal.close();let s=$('.set')
  s.insertAdjacentHTML('beforeend','<button class="launch" aria-label="Thả đèn" style="filter:hue-rotate('+lampHue+'deg)">'+item(6)+'</button>')
@@ -97,7 +97,7 @@ function foldLamp(b){
  function release(){if(!l.isConnected)return;let [x,y]=pt||[20+R()*60,63+R()*20];l.remove()
  let others=day.lamps.slice(-8)
  for(let q=0;q<45&&others.some(a=>Math.hypot((x-a.x)*.84,y-a.y)<14);q++){x=11+19*(q%5);y=55+15*(Math.floor(q/5)%3)}
- day.lamps.push({x,y,h:lampHue,note});state.wish=note;save();if(!D.bits.includes(6))shard(6);else ding();ripple(x/100,y/100);floatLamps();cue('Anh để một ngọn đèn giống thế bên cửa sổ. Lát về nhà, em tìm thử nhé.')}
+ day.lamps.push({x,y,h:lampHue,note});state.wish=note;save();if(!D.bits.includes(6))shard(6);else ding();ripple(x/100,y/100);floatLamps();cue('Đèn ai thả mà đẹp z taa. Anh mong điều em vừa ước sẽ thành thật. Anh để một ngọn đèn giống thế bên cửa sổ. Lát về em tìm thử nhé.')}
  l.onpointerup=l.onclick=release
  },1050)
 }
@@ -127,7 +127,7 @@ function kitchen(){
  }
  function toastBake(){
  if(busy||stream)return
- set.classList.add('baking');cue('Mùi bánh thơm quá… Anh xin miếng ở rìa thôi, phần giữa mềm nhất để cho em.');noise(.43);stream=setInterval(()=>advance(.02),95);timers.push(stream)
+ set.classList.add('baking');cue('Mùi bánh thơm quá… Anh xin phép ăn miếng to nhé :v');noise(.43);stream=setInterval(()=>advance(.02),95);timers.push(stream)
  }
  window.assistBake=()=>{if(n===6)return toastBake();if(busy)return
  tool.classList.add('pour');if(n<5){tool.style.left='54%';tool.style.top=n===3?'47%':'33%'}
@@ -160,4 +160,5 @@ function kitchen(){
 }
 function restartBake(){day.recipe=null;day.baked=false;day.step=0;save();kitchen()}
 function startIcing(){day.baked=true;save();ding();icing()}
+
 
