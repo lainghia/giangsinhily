@@ -58,17 +58,34 @@ function grabToy(){
 }
 function ticket(i){pop(`<div class="ticket"><small>NH · 0509 · ${String(i+1).padStart(3,'0')}</small>${pic(toySrc(i),'mini')}<h2>${C.vouchers[i]}</h2>Dành riêng cho ${B}<p><em style="color:#a73b5c">Hiếu Nghĩa ♡</em></p></div>`+yes('Lưu phiếu PNG','downloadCard('+i+')'))}
 function bag(){pop('<h2>Túi phiếu hẹn</h2>'+(state.won.map(i=>btn(C.vouchers[i],'ticket('+i+')')).join('')||'Gắp một món quà để nhận phiếu nhé.'))}
+let galleryPage=0
+const gallerySize=6
+function memoryWall(n){
+ const count=C.memories.length,last=Math.max(0,Math.ceil(count/gallerySize)-1)
+ galleryPage=Math.min(last,Math.max(0,n))
+ const begin=galleryPage*gallerySize,stop=Math.min(begin+gallerySize,count)
+ const wall=$('#memory-wall');if(!wall)return
+ wall.innerHTML=C.memories.slice(begin,stop).map((p,j)=>`<button class="pol" onclick="photo(${begin+j})"><img class="real-photo" src="${p.src}" alt="" decoding="async" loading="lazy" draggable="false">${p.title}</button>`).join('')
+ $('#gallery-count').textContent=(begin+1)+'–'+stop+' / '+count+' ảnh'
+ $('#gallery-prev').disabled=!galleryPage
+ $('#gallery-next').disabled=galleryPage===last
+ if(!reduce)play(wall,[{opacity:.15,transform:'translateY(7px)'},{}],360)
+}
 function album(){
- show(heading('Những khoảnh khắc của chúng mình','Bảo tàng tình yêu')+'<div class="line">'+C.photos.filter(p=>p.real).map((p,i)=>`<button class="pol" onclick="photo(${i})">${pic(p.src,p.real?'real-photo':'')}${p.title}</button>`).join('')+'</div><p class="fine">Sáu khoảnh khắc anh muốn giữ mãi.</p>'+btn('Mở album','photo(0)')+btn('Những cuộc hẹn trong mơ','photo(6)')+(C.video?'<video controls playsinline src="'+C.video+'"></video>':''),'Ký một lời hẹn')
+ show(heading('Những khoảnh khắc của chúng mình','Bảo tàng tình yêu')+
+ '<div class="gallery-nav"><button class="btn" id="gallery-prev" aria-label="Trang ảnh trước" onclick="memoryWall(galleryPage-1)">←</button><span id="gallery-count" aria-live="polite"></span><button class="btn" id="gallery-next" aria-label="Trang ảnh sau" onclick="memoryWall(galleryPage+1)">→</button></div><div class="line" id="memory-wall"></div><p class="fine">'+C.memories.length+' khoảnh khắc anh muốn giữ mãi.</p>'+btn('Mở album','photo(0)')+btn('Những cuộc hẹn trong mơ','photo('+C.memories.length+')')+(C.video?'<video controls playsinline preload="none" src="'+C.video+'"></video>':''),'Ký một lời hẹn')
+ memoryWall(galleryPage)
 }
 function photo(i){
- if(i>=0&&i<6)collectPhoto(i);let a=C.photos;i=(i+a.length)%a.length;let p=a[i];noise(.4)
- pop(`<button class="pol large" onclick="flip(this)"><span>${pic(p.src,p.real?'real-photo':'')}${p.title}<br>${p.date||''}</span><span hidden>${p.note}</span></button><p class="fine">Chạm để lật · Vuốt để chuyển ảnh</p>${btn('←','photo('+(i-1)+')')} ${i+1} / ${a.length} ${btn('→','photo('+(i+1)+')')}`)
- if(i<6)$('section').insertAdjacentHTML('beforeend','<div>'+btn(day.images.includes(i)?'Gỡ khỏi tường':'Treo ở nhà','pinPhoto('+i+')')+btn('Trang trí ảnh','editPhoto('+i+')')+'</div>')
+ let a=C.photos;i=((i%a.length)+a.length)%a.length;let p=a[i],real=i<C.memories.length,first=real?0:C.memories.length,count=real?C.memories.length:a.length-C.memories.length
+ const step=n=>first+((i-first+n+count)%count)
+ if(real)collectPhoto(i);noise(.4)
+ pop(`<button class="pol large" onclick="flip(this)"><span>${pic(p.src,real?'real-photo':'')}${p.title}<br>${p.date||''}</span><span hidden>${p.note}</span></button><p class="fine">Chạm để lật · Vuốt để chuyển ảnh</p>${btn('←','photo('+step(-1)+')')} ${i-first+1} / ${count} ${btn('→','photo('+step(1)+')')}`)
+ if(real)$('section').insertAdjacentHTML('beforeend','<div>'+btn(day.images.includes(i)?'Gỡ khỏi tường':'Treo ở nhà','pinPhoto('+i+')')+btn('Trang trí ảnh','editPhoto('+i+')')+'</div>')
  let el=$('.large'),x;
  if(p.src.endsWith('/0.webp')){el.insertAdjacentHTML('beforeend','<i id="bite" aria-label="Bánh dâu"></i>');$('#bite').onclick=e=>{e.stopPropagation();e.target.classList.add('bit');noise();tone(520)}}
  play(el,[{transform:'perspective(700px) rotateY(72deg) scale(.75)'},{}])
- el.onpointerdown=e=>{x=e.clientX;if(e.target.id!=='bite')el.setPointerCapture(e.pointerId)};el.onpointerup=e=>{if(Math.abs(x-e.clientX)>40)photo(i+(x>e.clientX?1:-1))}
+ el.onpointerdown=e=>{x=e.clientX;if(e.target.id!=='bite')el.setPointerCapture(e.pointerId)};el.onpointerup=e=>{if(Math.abs(x-e.clientX)>40){e.preventDefault();photo(step(x>e.clientX?1:-1))}}
 }
 function flip(el){play(el,[{transform:'rotateY(90deg)'},{}],400);[...el.children].forEach(s=>s.hidden=!s.hidden);noise()}
 function pen(c,ink,done){

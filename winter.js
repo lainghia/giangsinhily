@@ -103,8 +103,8 @@ async function paintPhoto(c,i){
  g.strokeStyle='#d84464';g.lineJoin=g.lineCap='round';g.lineWidth=6;for(let line of d.ink){g.beginPath();line.forEach(([x,y])=>g.lineTo(x,y));g.stroke()}
 }
 function editPhoto(i){
- modal.close();i=(i+6)%6;let d=pageData(i)
- show(heading('Một trang của hai đứa','Ảnh '+(i+1)+' / 6')+'<canvas class="studio" width="640" height="800"></canvas><small>Vẽ trực tiếp lên ảnh bằng ngón tay</small><div><input maxlength="48" placeholder="Ghi một dòng nhé"><input aria-label="Màu giấy" type="color" value="'+d.paper+'"></div><div class="tools">'+choice(['←','→','Xoay','Thu phóng','Màu ảnh','Gấu & Thỏ','Xóa nét','Lưu PNG','Treo ở nhà'],'pageTool')+'</div>'+route(8,'Về dây ảnh'),'','place')
+ modal.close();i=((i%C.memories.length)+C.memories.length)%C.memories.length;let d=pageData(i)
+ show(heading('Một trang của hai đứa','Ảnh '+(i+1)+' / '+C.memories.length)+'<canvas class="studio" width="640" height="800"></canvas><small>Vẽ trực tiếp lên ảnh bằng ngón tay</small><div><input maxlength="48" placeholder="Ghi một dòng nhé"><input aria-label="Màu giấy" type="color" value="'+d.paper+'"></div><div class="tools">'+choice(['←','→','Xoay','Thu phóng','Màu ảnh','Gấu & Thỏ','Xóa nét','Lưu PNG','Treo ở nhà'],'pageTool')+'</div>'+route(8,'Về dây ảnh'),'','place')
  let c=$('.studio'),pen,redraw=()=>{save();paintPhoto(c,i)};redraw();noise(.26);play(c,[{transform:'perspective(850px) rotateY(-60deg)',opacity:.25},{}],540)
  let input=$('article input');input.value=d.note;input.oninput=()=>{d.note=input.value;redraw()};$('article input[type=color]').oninput=e=>{d.paper=e.target.value;redraw()}
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);if(d.ink.length>=36)d.ink.shift();d.ink.push(pen=[])}
@@ -120,8 +120,23 @@ function icing(){
 function frost(){let c=$('.studio');c.frost=!c.frost;toast(c.frost?'Vẽ kem lên bánh nhé. Chạm Bắt kem lần nữa để dừng.':'Em có thể kéo dâu và nến rồi.')}
 function keepCake(){day.cake=structuredClone(D.cake);save();ding();show(heading('Anh nếm thử một tí thôi…','Bánh đã đặt trên bàn')+pair()+'<p>Ơ, sao em biết? Lau mũi giúp anh với!</p>'+route(11,'Về nhà')+route(23,'Ra hồ ngắm sao'),'','place');$('.pair .bear').classList.add('dab');$('.pair .bear').onclick=e=>{e.currentTarget.classList.remove('dab');$('.pair .bunny').classList.add('dab');$('article p').textContent='Giờ thì có hai đứa cùng dính kem rồi nè';burst()}}
 function skyLines(){return '<polyline fill="none" stroke="#ffedb5" stroke-width=".45" points="'+day.stars.join(' ')+'"/>'+day.stars.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1.1" fill="#fffbe2"/>').join('')}
+let framePage=0
+function frameStrip(){
+ return day.images.slice(framePage*6,framePage*6+6).map((i,j)=>'<canvas width="640" height="800" style="rotate:'+(j%2?7:-6)+'deg" data-photo="'+i+'"></canvas>').join('')
+}
+function frameButton(){
+ return day.images.length>6?btn('Đổi ảnh treo · '+(framePage+1)+'/'+Math.ceil(day.images.length/6),'cycleFrames()','frame-shelf'):''
+}
+function cycleFrames(){
+ framePage=(framePage+1)%Math.max(1,Math.ceil(day.images.length/6))
+ const shelf=$('.hanging');if(!shelf)return
+ shelf.innerHTML=frameStrip();shelf.querySelectorAll('[data-photo]').forEach(c=>paintPhoto(c,+c.dataset.photo))
+ all('.frame-shelf').forEach(b=>b.textContent='Đổi ảnh treo · '+(framePage+1)+'/'+Math.ceil(day.images.length/6))
+ if(!reduce)play(shelf,[{opacity:.1},{}],350)
+}
 function piecesOfUs(){
- return '<svg class="nightWindow" viewBox="0 0 100 100">'+skyLines()+'</svg><div class="hanging">'+day.images.map((i,j)=>'<canvas width="640" height="800" style="rotate:'+(j%2?7:-6)+'deg" data-photo="'+i+'"></canvas>').join('')+'</div><div class="flowersHere">'+vase()+'</div>'+(day.cake?'<canvas class="dessert" width="720" height="760"></canvas>':obj(9,'dessert'))
+ framePage=Math.max(0,Math.ceil(day.images.length/6)-1)
+ return '<svg class="nightWindow" viewBox="0 0 100 100">'+skyLines()+'</svg><div class="hanging">'+frameStrip()+'</div><div class="flowersHere">'+vase()+'</div>'+(day.cake?'<canvas class="dessert" width="720" height="760"></canvas>':obj(9,'dessert'))
 }
 function fillKeepsakes(){
  all('[data-photo]').forEach(c=>paintPhoto(c,+c.dataset.photo))
@@ -131,7 +146,7 @@ function furnish(){
  let room=$('#room');room.insertAdjacentHTML('beforeend',piecesOfUs());fillKeepsakes()
  if(day.lamps?.length)room.insertAdjacentHTML('beforeend',item(6,'savedLamp'));if(day.lights)decorate();if(day.cover)blanket();if(day.top)$('#topper').classList.add('placed');if(day.closed)room.classList.add('closed');if(day.dim)room.classList.add('dim')
  room.addEventListener('click',rememberHome);room.addEventListener('pointerup',()=>after(rememberHome,20))
- $('.roomBtns').insertAdjacentHTML('beforeend',btn('Ngăn bàn','extras()')+route(22,'Thay đồ')+yes('Hẹn hò thôi','go(29)'))
+ $('.roomBtns').insertAdjacentHTML('beforeend',frameButton()+btn('Ngăn bàn','extras()')+route(22,'Thay đồ')+yes('Hẹn hò thôi','go(29)'))
  $('.roomBtns').addEventListener('click',rememberHome)
  msg(day.bundle?'Bó hoa em gói hợp với góc này ghê. Em thử bật dây đèn xem.':'Kéo chăn lên đắp cho hai đứa, hoặc thử mở rèm nhé.')
 }
@@ -141,7 +156,7 @@ function dinner(){
 }
 function openNight(){
  day.date=true;save();$('#sky').style.filter='brightness(.34) blur(14px)'
- show('<div class="tableau">'+piecesOfUs()+pair(true)+'<div class="linen"></div><button class="candle" aria-label="Nến" onclick="fireHeart()"></button></div><div id="spoken" class="storyLine"></div>'+yes('Xem lại ngày hôm nay','replayDay()')+route(13,'Đọc thư anh'),'','place')
+ show('<div class="tableau">'+piecesOfUs()+pair(true)+'<div class="linen"></div><button class="candle" aria-label="Nến" onclick="fireHeart()"></button></div><div id="spoken" class="storyLine"></div>'+frameButton()+yes('Xem lại ngày hôm nay','replayDay()')+route(13,'Đọc thư anh'),'','place')
  fillKeepsakes();let el=$('.tableau');if(day.lamps?.length)el.insertAdjacentHTML('beforeend',item(6,'savedLamp'));if(day.lights)el.classList.add('litRoom');if(day.top)el.insertAdjacentHTML('beforeend',obj(12,'littleStar'))
  if(day.cover)el.insertAdjacentHTML('beforeend',obj(11,'blanketed'))
  noise(.25);after(()=>noise(.3),390);after(()=>{noise(.45);tone(523,2)},960)
@@ -184,7 +199,7 @@ function constellationEnd(){
  heart($('.heart'),true);ding();for(let i=0;i<9;i++)after(()=>burst(W*(.1+.8*R()),H*(.17+.5*R()),low?36:86,''),i*540)
 }
 function credits(){
- show('<h2>Cảm ơn em đã chơi đến tận đây cùng anh.</h2>'+animal()+'<p>Đã khám phá '+Math.round(day.visits.length/6*100)+'% thị trấn.</p><div id="ps"></div>'+btn('Giữ lại tấm thiệp','downloadCard(-1)')+btn('Xem sáu tấm ảnh','end()')+route(16,'Về thị trấn'),'','place')
+ show('<h2>Cảm ơn em đã chơi đến tận đây cùng anh.</h2>'+animal()+'<p>Đã khám phá '+Math.round(day.visits.length/6*100)+'% thị trấn.</p><div id="ps"></div>'+btn('Giữ lại tấm thiệp','downloadCard(-1)')+btn('Xem '+C.memories.length+' tấm ảnh','end()')+route(16,'Về thị trấn'),'','place')
  after(()=>{if(!$('#ps'))return;play($('.bear'),[{translate:'-60% 0'},{translate:'5% 0'},{}],780);$('#ps').innerHTML='<h2>Còn nhiều điều anh muốn làm cho em mà một trang web không kể hết được.</h2><p>Để những ngày sau này anh từ từ làm cùng em nhaa bé.</p>'+pair(true)+(C.voice?yes('Nghe cuộc gọi','callLove()'):'');ding()},reduce?1:3300)
 }
 function dragStems(){all('.workshop [data-stem]').forEach((s,i)=>{let start

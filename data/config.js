@@ -49,6 +49,66 @@ const config={
       "title": "Đi ăn cùng em",
       "note": "Muốn dẫn em đi ăn thật nhiều món ngonnn",
       "real": true
+    },
+    {
+      "src": "images/couple/memory-7.webp",
+      "title": "Em bé giữa trời xanh",
+      "note": "Cảnh đẹp thật đấy, mà nhìn em anh cứ muốn chụp thêm vài tấm.",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-8.webp",
+      "title": "Cún của anh",
+      "note": "Cái váy xinh quá, người mặc còn xinh hơn nè.",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-9.webp",
+      "title": "Hai đứa lúc trời chạng vạng",
+      "note": "Nhìn lại tấm này tự nhiên muốn đi dạo cùng em quá.",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-10.webp",
+      "title": "Một kiểu ảnh nghiêm túc",
+      "note": "Anh thì mặt nghiêm túc, còn em thì cứ xinh thôi :v",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-11.webp",
+      "title": "Ai đang dỗi z ta",
+      "note": "Cái mặt phụng phịu này nhìn cưng ghê. Cho anh thơm cái nhaaa.",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-12.webp",
+      "title": "Ấm áp nè",
+      "note": "Trời lạnh thì đứng sát anh thêm chút nữa nhen.",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-13.webp",
+      "title": "Tạo dáng cùng nhau",
+      "note": "Hai đứa có nhất thiết phải cute thế hong?",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-14.webp",
+      "title": "Một chiếc ảnh ngẫu hứng",
+      "note": "Ảnh hơi nhòe mà anh vẫn muốn giữ lại.",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-15.webp",
+      "title": "Đôi mũ ngốk",
+      "note": "Nhìn hai đứa đội giống nhau cưng xỉu.",
+      "real": true
+    },
+    {
+      "src": "images/couple/memory-16.webp",
+      "title": "Hai đứa ngốk phiên bản 2",
+      "note": "Em cười xinh thế kia, còn anh làm cái mặt gì z trời :v",
+      "real": true
     }
   ],
   "photos": [
