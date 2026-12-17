@@ -78,7 +78,7 @@ function screening(){let a=all('select'),i=a[0].selectedIndex;wrap(a[0].value,'<
  if(i===0){let p=$('.meetMovie');p.insertAdjacentHTML('beforeend','<p>Giữa một mùa đông thật rộng…</p>');after(()=>{p.style.backgroundImage='url('+bg(1)+')';$('.meetMovie p').textContent='Gấu tìm thấy một đôi tai trắng.'},2600);after(()=>{p.style.backgroundImage='url('+bg(0)+')';$('.meetMovie .pair').classList.add('hug');$('.meetMovie p').textContent='Và từ ấy, mùa đông có hai đứa.';rain()},5500)}
 }
 
-function lake(){
+function oldLake(){
  wrap('Hồ điều ước','<div class="pond"><button aria-label="Cá vàng" onclick="fish()"><svg width="66" viewBox="0 0 90 50"><path fill="#ffcd57" d="M0 25Q24 -9 60 21L87 4L83 46L60 29Q25 59 0 25"/><circle cx="17" cy="22" r="4"/></svg></button></div>'+route(12,'Viết điều ước')+btn('Thả hoa đăng','floatBoat(0)')+btn('Thuyền giấy','floatBoat(1)')+btn('Ngồi cạnh gấu','floatBoat(2)'))
  $('.pond').onclick=e=>{let r=e.currentTarget.getBoundingClientRect(),i=document.createElement('i');i.style.left=e.clientX-r.left+'px';i.style.top=e.clientY-r.top+'px';e.currentTarget.append(i);after(()=>i.remove(),1200)}
 }

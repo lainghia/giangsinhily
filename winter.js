@@ -2,7 +2,7 @@ const day=state.christmas??={visits:[],beds:[null,null,null],basket:[],images:[]
 const town=[17,8,21,23,11,29],labels=['Vườn hoa','Phòng ký ức','Tiệm bánh','Hồ trăng','Nhà mình','Chỗ hẹn'],points=[[15,35],[47,22],[79,30],[72,62],[26,57],[50,79]]
 const done=()=>[day.bundle,day.images.length,day.cake,day.stars.length||state.wish,day.visits.includes(11),day.date]
 const titleOf=i=>labels[town.indexOf(i)]||place(i)
-const panorama=i=>({0:bg(4),8:bg(3),16:bg(0),17:art(0),21:art(4),23:art(6),29:bg(4)})[i]
+const panorama=i=>({0:bg(4),8:bg(3),16:bg(0),17:art('work1'),21:art('work2'),23:art('work0'),29:bg(4)})[i]
 function intro(){
  show('<div class="label">25 · 12 · 2026</div><h1>Giáng sinh đầu tiên<br>của <em>chúng mình</em></h1><div class="stage">'+animal(0)+'<div class="speech">Ơ, em đến sớm thế?</div></div><div class="ask">Hoài ơi, anh còn thiếu một thứ…<br><em>Người cùng anh làm tất cả những điều này.</em></div>'+yes('Cùng anh chuẩn bị nhé','beginDay()')+(day.visits.length||D.last!==16?btn('Về chỗ mình đang chơi','resumeTrip()'):'')+'<br><button class="quiet" onclick="go(1)">Mở khóa bằng ngày yêu nhau</button>','','hero')
  after(()=>$('.speech').textContent='Anh vẫn chưa chuẩn bị xong…',2100)
@@ -28,8 +28,8 @@ function go(i,back=false){
  else if(i>=2){$('nav').innerHTML='<button aria-label="Quay lại" onclick="backRoom()">↶</button><button onclick="go(16)">Thị trấn</button><button onclick="journal()">Sổ tay</button><button onclick="go(11)">Về nhà</button>'}
  if(i===8)memoryRoom()
  if(i===11)furnish()
- if(i===17)$('#sky').style.filter=['brightness(.85)','brightness(.56) saturate(.8)','sepia(.55) brightness(.65)','brightness(.3) hue-rotate(32deg)'][day.weather]
- if(i===23)moonLake()
+
+ if([17,21,23].includes(i))$('#sky').style.filter='brightness(.38) blur(12px)'
 
 
 
@@ -71,30 +71,10 @@ const hues=['#c42047','#f48ea6','#ff6d8c','#ffc830','#fffbe6','#fff','#a082e8','
 const petals=['Có câu này chỉ ba chữ thôi mà lần nào nói với em anh cũng thấy hồi hộp. Anh yêu em.','Hoa này giống hai má anh lúc em nhìn anh lâu quá.','Em thử giữ bông này sát má xem. Ừ, anh chọn người cầm hoa.','Hướng dương tìm nắng. Còn anh vào chỗ đông người là cứ tìm em.','Hôm nay chẳng cần có dịp gì đâu. Anh chỉ muốn tặng em hoa.','Anh thích những chuyện bé xíu em kể. Nhờ chúng mà anh được ở trong ngày của em lâu hơn một chút.','Nếu hôm nay dài quá, tựa vào vai anh. Mình cứ ngồi im một lúc.','Từng cánh nhỏ xíu ghép thành cả một mùa hoa. Cũng như những lần mình hỏi nhau “Về đến nhà chưa?”.','Anh định chọn bông đẹp nhất để tặng em. Xong lại muốn bê cả vườn về.','Mai này nếu hai đứa bận rộn, mình vẫn nhớ dành cho nhau một buổi hẹn nhé.']
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 function flower(k,s=3){
+ if(s===3&&k!==5&&k!==9)return item([8,9,10,11,12,12,13,14,15][k],'stem')
  let color=hues[k],n=[16,14,5,23,19,5,6,4,25,5][k],cluster=[5,6,7,9].includes(k)
  function head(x,y,r){return '<g transform="translate('+x+' '+y+') scale('+r+')">'+many(n,j=>'<g transform="rotate('+(j*137.5)+')"><path class="petal" style="animation-delay:'+j*.022+'s" transform="scale('+(k===0||k===1||k===8?1-.64*j/n:1)+')" fill="'+(j%3?color:'url(#petal'+k+')')+'" fill-opacity="'+(j%3?1:.82)+'" stroke="'+color+'" d="M0 2 Q-'+(k===3||k===4?7:21)+' -16 '+(k===2?'-8 -32':'1 -24')+' Q'+(k===3||k===4?7:19)+' -14 0 2"/></g>')+'<circle r="'+(k===3?12:5)+'" fill="'+(k===3?'#7b4228':k<2?color:'#ffca55')+'"/></g>'}
  return '<svg viewBox="0 0 100 142" class="stem"><defs><radialGradient id="petal'+k+'" cy="100%" r="99%"><stop stop-color="'+color+'"/><stop offset="1" stop-color="#ffe6dc"/></radialGradient></defs><path d="M50 139Q42 100 50 '+[127,91,55,50][s]+'" stroke="#558039" stroke-width="4" fill="none"/>'+ (s?'<g class="leaf" fill="#66984c"><path d="M48 121Q19 119 14 91Q43 96 48 121"/><path d="M47 105 Q58 79 85 82Q77 105 47 105"/></g>':'<ellipse cx="50" cy="132" rx="6" ry="4" fill="#ffcf96"/>')+(s===2?'<ellipse cx="50" cy="52" rx="9" ry="14" fill="'+color+'"/>':s===3?cluster?many(14,j=>head(50+(k===6?(j%2?6:-6):Math.cos(j*2.4)*Math.sqrt(j)*7),k===6?17+j*4:46+Math.sin(j*2.4)*Math.sqrt(j)*7,k===6?.29:k===5?.24:.46)):head(50,43,1.42):'')+'</svg>'
-}
-function gardenView(){
- show(heading('Vườn hoa của Hoài','Một bó hoa cho bàn ăn')+'<div class="weather">'+choice(['Nắng','Mưa','Chiều','Đêm'],'weather')+'</div><div class="soil"></div><p id="whisper"></p>'+btn('Hộp hạt giống','packet()')+yes('Giỏ hoa · '+day.basket.length,'arrange()')+btn('Theo lối nhỏ','go(32)'),'','place')
- weather(day.weather)
-}
-function weather(i){day.weather=i;save();$('#sky').style.filter=['brightness(.85)','brightness(.56) saturate(.8)','sepia(.55) brightness(.65)','brightness(.3) hue-rotate(32deg)'][i]
- all('.weather button').forEach((b,j)=>b.classList.toggle('yes',j===i))
- $('.soil').innerHTML=day.beds.map((p,j)=>'<button class="pot" onclick="tend('+j+')">'+(p?flower(p.k,p.s):'<b>＋</b>')+'<span>'+(p?p.s===3?'Hái hoa':'Tưới · '+(p.s+1)+'/3':'Gieo hạt')+'</span></button>').join('')+([1,3].includes(i)?many(28,j=>'<i class="'+(i===1?'drip':'glint')+'" style="left:'+R()*98+'%;top:'+R()*45+'%;animation-delay:-'+R()*2+'s"></i>'):'')
- $('#whisper').textContent=i===1?'Mưa tưới giúp em rồi. Mình đợi hoa nở nhé.':'Chọn một luống đất. Anh giữ giỏ, em chọn hoa nhé.'
- clearInterval(dayRain);if(i===1){dayRain=setInterval(()=>{if(!$('.soil'))return clearInterval(dayRain);day.beds.forEach((p,j)=>{if(p&&p.s<3)tend(j)})},1550);timers.push(dayRain)}
-}
-let dayRain
-function packet(j=day.beds.indexOf(null)){if(j<0)return toast('Mình hái hoa để lấy chỗ gieo thêm nhé.');pop('<h2>Em muốn trồng gì?</h2><div class="packs">'+varieties.map((n,i)=>'<button onclick="sow('+j+','+i+')">'+flower(i)+n+'</button>').join('')+'</div>')}
-function sow(j,k){modal.close();day.beds[j]={k,s:0};save();weather(day.weather);noise(.32);$('#whisper').textContent=varieties[k]+' đã nằm trong đất. Tưới cho mầm nhỏ nhé.'}
-function tend(j){
- let p=day.beds[j],el=all('.pot')[j];if(!p)return packet(j)
- if(p.s===3){day.basket.push(p.k);day.beds[j]=null;save();ding();let a=el.getBoundingClientRect();burst(a.left+a.width/2,a.top+30,14,'✧');gardenView();if(day.basket.length>=3)shard(2);return}
- p.s++;save();noise(.32,.1,1200);tone(360+p.s*120)
- el.innerHTML=flower(p.k,p.s)+'<span>'+(p.s===3?'Hái hoa':'Tưới · '+(p.s+1)+'/3')+'</span>'+many(9,i=>'<i class="drip" style="left:'+(30+i*5)+'%;animation-delay:'+i*.04+'s;animation-iteration-count:1"></i>')
- $('#whisper').textContent=p.s===3?petals[p.k]:p.s===1?'Hai chiếc lá đầu tiên kìa, Bé Hoài!':'Có nụ rồi. Thêm một chút nước thôi…'
- if(p.s===3){ding();burst(W/2,H*.4,16,'✧');mark('bloom')}
 }
 function vase(b=day.bundle){if(!b)return obj(5,'fallback')
  return '<div class="vase" style="--paper:'+b.paper+';--bow:'+b.bow+'">'+b.ids.map((k,j)=>'<div style="rotate:'+(b.rot[j]||0)+'deg;bottom:'+(b.y[j]||0)+'%">'+flower(k)+'</div>').join('')+'<b></b><i>⋈</i></div>'}
@@ -132,34 +112,13 @@ function editPhoto(i){
  c.onpointerup=c.onpointercancel=()=>{pen=null;save()}
  window.pageTool=n=>{if(n<2)return editPhoto(i+(n?1:-1));if(n===2)d.angle=d.angle===12?-12:d.angle+6;if(n===3)d.zoom=d.zoom>=1.6?.8:d.zoom+.2;if(n===4)d.filter=(d.filter+1)%4;if(n===5)d.sticker=!d.sticker;if(n===6)d.ink.pop();if(n===7)return png();if(n===8){if(!day.images.includes(i))day.images.push(i);save();go(11);return}redraw()}
 }
-function kitchen(){
- if(day.baked)return icing()
- let n=day.step||0
- show(heading('Bánh cho hai người','Tiệm bánh nhỏ')+'<div class="mix">'+(n===0?'<div class="egg"></div>':'')+'<div class="bowl" style="--mix:'+['#8b533c','#ffba33','#fff4dd','#f6ddb4','#f7cf91','#d78e51'][n]+'"></div></div><p class="storyLine">'+['Em đập trứng nhé. Anh hứng ở dưới. Khoan, để anh lấy cái tô đã!','Một chút sữa cho mềm bánh. Còn ngọt thì… anh có em rồi.','Đổ bột nhẹ thôi, kẻo cả hai thành gấu trắng mất.','Xoay tay trong tô để trộn. Mỏi tay thì đưa anh nhé.','Mình cho bánh vào lò thôi.','Suỵt, bánh đang lớn lên đấy…'][n]+'</p>'+(n<5?yes(['Đập trứng','Đổ sữa','Rây bột','Nhờ gấu khuấy','Đưa vào lò'][n],'mixStep()'):'')+btn('Đến bàn trang trí','startIcing()'),'','place')
- let bowl=$('.mix'),dist=0,last;bowl.onclick=()=>{if(n!==3&&n!==5)mixStep()}
- bowl.onpointerdown=e=>{bowl.setPointerCapture(e.pointerId);last=e}
- bowl.onpointermove=e=>{if(n===3&&last&&e.buttons){dist+=Math.hypot(e.clientX-last.clientX,e.clientY-last.clientY);last=e;bowl.style.rotate=Math.sin(dist/36)*6+'deg';if(dist>510){last=null;mixStep()}}}
- if(n===5){bowl.classList.add('oven');after(()=>{if($('.oven'))startIcing()},2200)}
-}
-function mixStep(){day.step=Math.min(5,(day.step||0)+1);save();noise(.4);kitchen()}
-function startIcing(){day.baked=true;save();ding();icing()}
 function icing(){
- bakery();$('article').insertAdjacentHTML('beforeend',btn('Bắt kem','frost()')+yes('Mang bánh về nhà','keepCake()')+btn('Nướng mẻ mới','day.step=0;day.baked=false;D.cake=null;kitchen()'))
+ bakery();$('article').insertAdjacentHTML('beforeend',btn('Bắt kem','frost()')+yes('Mang bánh về nhà','keepCake()')+btn('Nướng mẻ mới','day.step=0;day.baked=false;D.cake=null;day.recipe=null;kitchen()'))
  let c=$('.studio'),drag=c.onpointermove
  c.onpointermove=e=>{if(c.frost&&e.buttons){let r=c.getBoundingClientRect(),x=(e.clientX-r.x)*720/r.width,y=(e.clientY-r.y)*760/r.height;if(Math.hypot(x-360,y-390)<220&&D.cake.items.length<450){D.cake.items.push({i:18,x,y});paintGift()}}else drag(e)}
 }
 function frost(){let c=$('.studio');c.frost=!c.frost;toast(c.frost?'Vẽ kem lên bánh nhé. Chạm Bắt kem lần nữa để dừng.':'Em có thể kéo dâu và nến rồi.')}
 function keepCake(){day.cake=structuredClone(D.cake);save();ding();show(heading('Anh nếm thử một tí thôi…','Bánh đã đặt trên bàn')+pair()+'<p>Ơ, sao em biết? Lau mũi giúp anh với!</p>'+route(11,'Về nhà')+route(23,'Ra hồ ngắm sao'),'','place');$('.pair .bear').classList.add('dab');$('.pair .bear').onclick=e=>{e.currentTarget.classList.remove('dab');$('.pair .bunny').classList.add('dab');$('article p').textContent='Giờ thì có hai đứa cùng dính kem. Huề nhé!';burst()}}
-function moonLake(){
- $('article h1').textContent='Hồ trăng'
- $('.pond').insertAdjacentHTML('beforeend','<svg class="constellation" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>')
- $('article').insertAdjacentHTML('beforeend','<p class="storyLine">Chạm lên trời để vẽ sao. Thử nối ngôi sao cuối về ngôi sao đầu nhé.</p>'+btn('Gỡ một sao','day.stars.pop();save();drawNight()')+btn('Nối hình tim','traceHeart()')+btn('Cho cá ăn','feedFish()'))
- let pond=$('.pond');pond.addEventListener('click',e=>{if(e.target.closest('button,.boat'))return;let r=pond.getBoundingClientRect(),x=(e.clientX-r.left)*100/r.width,y=(e.clientY-r.top)*100/r.height;if(y<60&&day.stars.length<50){day.stars.push([x,y]);save();tone(430+y*7);drawNight()}})
- drawNight()
-}
-function feedFish(){let f=$('.pond button');play(f,[{translate:'0'},{translate:'10px -40px'},{}],1200);let r=f.getBoundingClientRect();burst(r.x+24,r.y,8,'·')}
-function traceHeart(){day.stars=[[50,53],[26,31],[30,18],[41,15],[50,23],[59,15],[70,18],[74,31],[50,53]];drawNight();save();mark('stars');shard(3)}
-function drawNight(){let s=day.stars;$('.constellation').innerHTML=skyLines();let joined=s.length>4&&Math.hypot(s[0][0]-s.at(-1)[0],s[0][1]-s.at(-1)[1])<7;$('.pond').classList.toggle('aurora',joined);if(joined)$('.storyLine').textContent='Có những lúc anh chẳng cần đi đâu xa. Chỉ cần được ngồi cạnh em như thế này là đủ rồi.'}
 function skyLines(){return '<polyline fill="none" stroke="#ffedb5" stroke-width=".45" points="'+day.stars.join(' ')+'"/>'+day.stars.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1.1" fill="#fffbe2"/>').join('')}
 function piecesOfUs(){
  return '<svg class="nightWindow" viewBox="0 0 100 100">'+skyLines()+'</svg><div class="hanging">'+day.images.map((i,j)=>'<canvas width="640" height="800" style="rotate:'+(j%2?7:-6)+'deg" data-photo="'+i+'"></canvas>').join('')+'</div><div class="flowersHere">'+vase()+'</div>'+(day.cake?'<canvas class="dessert" width="720" height="760"></canvas>':obj(9,'dessert'))
@@ -170,7 +129,7 @@ function fillKeepsakes(){
 }
 function furnish(){
  let room=$('#room');room.insertAdjacentHTML('beforeend',piecesOfUs());fillKeepsakes()
- if(day.lights)decorate();if(day.cover)blanket();if(day.top)$('#topper').classList.add('placed');if(day.closed)room.classList.add('closed');if(day.dim)room.classList.add('dim')
+ if(day.lamps?.length)room.insertAdjacentHTML('beforeend',item(6,'savedLamp'));if(day.lights)decorate();if(day.cover)blanket();if(day.top)$('#topper').classList.add('placed');if(day.closed)room.classList.add('closed');if(day.dim)room.classList.add('dim')
  room.addEventListener('click',rememberHome);room.addEventListener('pointerup',()=>after(rememberHome,20))
  $('.roomBtns').insertAdjacentHTML('beforeend',btn('Ngăn bàn','extras()')+route(22,'Thay đồ')+yes('Hẹn hò thôi','go(29)'))
  $('.roomBtns').addEventListener('click',rememberHome)
@@ -183,7 +142,7 @@ function dinner(){
 function openNight(){
  day.date=true;save();$('#sky').style.filter='brightness(.34) blur(14px)'
  show('<div class="tableau">'+piecesOfUs()+pair(true)+'<div class="linen"></div><button class="candle" aria-label="Nến" onclick="fireHeart()"></button></div><div id="spoken" class="storyLine"></div>'+yes('Xem lại ngày hôm nay','replayDay()')+route(13,'Đọc thư anh'),'','place')
- fillKeepsakes();let el=$('.tableau');if(day.lights)el.classList.add('litRoom');if(day.top)el.insertAdjacentHTML('beforeend',obj(12,'littleStar'))
+ fillKeepsakes();let el=$('.tableau');if(day.lamps?.length)el.insertAdjacentHTML('beforeend',item(6,'savedLamp'));if(day.lights)el.classList.add('litRoom');if(day.top)el.insertAdjacentHTML('beforeend',obj(12,'littleStar'))
  if(day.cover)el.insertAdjacentHTML('beforeend',obj(11,'blanketed'))
  noise(.25);after(()=>noise(.3),390);after(()=>{noise(.45);tone(523,2)},960)
  play(el,[{opacity:0,scale:1.12,filter:'brightness(0)'},{opacity:.4,filter:'brightness(.18)',offset:.44},{opacity:1,scale:1,filter:'brightness(1)'}],2700)
@@ -198,6 +157,7 @@ function replayDay(){
  if(n===17&&day.bundle)list.push([vase(),day.bundle.note||'Em gói hoa, còn anh đứng cạnh ngắm em.'])
  if(n===8)for(let i of day.images)list.push(['<canvas data-photo="'+i+'" width="640" height="800"></canvas>',pageData(i).note||C.memories[i].note])
  if(n===21&&day.cake)list.push(['<canvas class="dessert" width="720" height="760"></canvas>',day.cake.note||'Mình chia đôi nhé.'])
+ if(n===23&&day.lamps?.length)list.push([item(6),day.lamps.at(-1).note||'Anh nhận ra đèn của em rồi. Chiếc đang trôi về phía nhà mình ấy.'])
  if(n===23&&day.stars.length)list.push(['<svg viewBox="0 0 100 74">'+skyLines()+'</svg>','Tối nay có cả một khoảng trời mang nét chữ của em.'])
  if(n===11)list.push([pic(bg(4)),'Một căn nhà để sau mỗi chuyến đi mình lại có chỗ về.'])
  }
