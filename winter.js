@@ -77,15 +77,15 @@ function flower(k,s=3){
  return '<svg viewBox="0 0 100 142" class="stem"><defs><radialGradient id="petal'+k+'" cy="100%" r="99%"><stop stop-color="'+color+'"/><stop offset="1" stop-color="#ffe6dc"/></radialGradient></defs><path d="M50 139Q42 100 50 '+[127,91,55,50][s]+'" stroke="#558039" stroke-width="4" fill="none"/>'+ (s?'<g class="leaf" fill="#66984c"><path d="M48 121Q19 119 14 91Q43 96 48 121"/><path d="M47 105 Q58 79 85 82Q77 105 47 105"/></g>':'<ellipse cx="50" cy="132" rx="6" ry="4" fill="#ffcf96"/>')+(s===2?'<ellipse cx="50" cy="52" rx="9" ry="14" fill="'+color+'"/>':s===3?cluster?many(14,j=>head(50+(k===6?(j%2?6:-6):Math.cos(j*2.4)*Math.sqrt(j)*7),k===6?17+j*4:46+Math.sin(j*2.4)*Math.sqrt(j)*7,k===6?.29:k===5?.24:.46)):head(50,43,1.42):'')+'</svg>'
 }
 function vase(b=day.bundle){if(!b)return obj(5,'fallback')
- return '<div class="vase" style="--paper:'+b.paper+';--bow:'+b.bow+'">'+b.ids.map((k,j)=>'<div style="rotate:'+(b.rot[j]||0)+'deg;bottom:'+(b.y[j]||0)+'%">'+flower(k)+'</div>').join('')+'<b></b><i>⋈</i></div>'}
+ return florist(b)}
 let draft
 function arrange(){if(!day.basket.length)return toast('Mình hái ít nhất một bông nhé.');draft={ids:[],rot:[],y:[],paper:'#f1acac',bow:'#ae2349',note:''};day.basket.slice(-5).forEach(k=>draft.ids.push(k));fan();bench()}
 function fan(){draft.rot=draft.ids.map((_,j)=>(j-(draft.ids.length-1)/2)*Math.min(28,110/draft.ids.length))}
-function bench(){show(heading('Gói một chút mùa xuân','Chọn thêm hoa trong giỏ')+'<div class="workshop">'+vase(draft)+'</div><div class="sprigs">'+day.basket.map((k,j)=>'<button aria-label="'+varieties[k]+'" onclick="addStem('+j+')">'+flower(k)+'</button>').join('')+'</div>'+btn('Bớt cành','draft.ids.pop();fan();bench()')+btn('Xoay cành','draft.rot[draft.ids.length-1]+=12;bench()')+btn('Nâng cành','lift()')+'<p>Giấy <input type="color" value="'+draft.paper+'" oninput="draft.paper=this.value;refreshVase()"> Nơ <input type="color" value="'+draft.bow+'" oninput="draft.bow=this.value;refreshVase()"></p><input maxlength="90" placeholder="Lời nhắn nhỏ" oninput="draft.note=this.value"><br>'+yes('Thắt nơ','tie()')+btn('Về vườn','gardenView()'),'','place');$('article input[maxlength]').value=draft.note;dragStems()}
+function bench(){show(heading('Gói một chút mùa xuân','Chọn thêm hoa trong giỏ')+'<div class="workshop">'+vase(draft)+'</div><div class="sprigs">'+day.basket.map((k,j)=>'<button aria-label="'+varieties[k]+'" onclick="addStem('+j+')">'+flower(k)+'</button>').join('')+'</div>'+btn('Bớt cành','draft.ids.pop();draft.y.length=draft.ids.length;fan();bench()')+btn('Xoay cành','if(draft.ids.length){let j=draft.ids.length-1;draft.rot[j]=draft.rot[j]>=56?-60:draft.rot[j]+12;refreshVase()}')+btn('Nâng cành','lift()')+'<p>Giấy <input type="color" value="'+draft.paper+'" oninput="draft.paper=this.value;refreshVase()"> Nơ <input type="color" value="'+draft.bow+'" oninput="draft.bow=this.value;refreshVase()"></p><input maxlength="90" placeholder="Lời nhắn nhỏ" oninput="draft.note=this.value"><br>'+yes('Thắt nơ','tie()')+btn('Về vườn','gardenView()'),'','place');$('article input[maxlength]').value=draft.note;dragStems()}
 function lift(){let j=draft.ids.length-1;draft.y[j]=((draft.y[j]||0)+5)%25;refreshVase()}
 function refreshVase(){$('.workshop').innerHTML=vase(draft);dragStems()}
 function addStem(j){let k=day.basket[j];if(draft.ids.filter(i=>i===k).length>=day.basket.filter(i=>i===k).length)return toast('Bông này đã nằm trong bó rồi.');draft.ids.push(k);fan();bench()}
-function tie(){if(!draft.ids.length)return toast('Thêm một cành vào bó nhé.');day.bundle=structuredClone(draft);save();ding();show(heading('Tặng lại em này','Bó hoa đầu tiên của chúng mình')+vase()+'<p>Em trồng hoa đẹp thật đấy…<br>Nhưng anh vẫn thấy người trồng hoa xinh hơn.</p>'+route(11,'Mang hoa về nhà')+route(21,'Qua tiệm bánh')+btn('Gói lại','arrange()'),'','place')}
+function tie(){if(!draft.ids.length)return toast('Thêm một cành vào bó nhé.');day.bundle=structuredClone(draft);save();ding();show(heading('Tặng lại em này','Bó hoa đầu tiên của chúng mình')+vase()+'<p>Em trồng hoa đẹp thật đấy…<br>Nhưng anh vẫn thấy người trồng hoa xinh hơn.</p>'+route(11,'Mang hoa về nhà')+route(21,'Qua tiệm bánh')+btn('Lưu bó hoa','saveFlowers()')+btn('Gói lại','draft=structuredClone(day.bundle);bench()'),'','place')}
 function memoryRoom(){
  $('article .fine').textContent='Em chọn ảnh treo lên tường nhé. Anh hứa sẽ treo thẳng. Còn nếu hơi nghiêng… thì tại anh mải nhìn em.'
  $('article').insertAdjacentHTML('beforeend','<div>'+yes('Làm trang ảnh','editPhoto(day.images[0]??0)')+route(20,'Xem phim cùng anh')+'</div>')
@@ -115,7 +115,7 @@ function editPhoto(i){
 function icing(){
  bakery();$('article').insertAdjacentHTML('beforeend',btn('Bắt kem','frost()')+yes('Mang bánh về nhà','keepCake()')+btn('Nướng mẻ mới','day.step=0;day.baked=false;D.cake=null;day.recipe=null;kitchen()'))
  let c=$('.studio'),drag=c.onpointermove
- c.onpointermove=e=>{if(c.frost&&e.buttons){let r=c.getBoundingClientRect(),x=(e.clientX-r.x)*720/r.width,y=(e.clientY-r.y)*760/r.height;if(Math.hypot(x-360,y-390)<220&&D.cake.items.length<450){D.cake.items.push({i:18,x,y});paintGift()}}else drag(e)}
+ c.onpointermove=e=>{if(c.frost&&e.buttons){let r=c.getBoundingClientRect(),x=(e.clientX-r.x)*720/r.width,y=(e.clientY-r.y)*760/r.height;if(c.getContext('2d').isPointInPath(new Path2D(cakeSurface(D.cake)),x*2,y*2)&&D.cake.items.length<450){D.cake.items.push({i:18,x,y});paintGift()}}else drag(e)}
 }
 function frost(){let c=$('.studio');c.frost=!c.frost;toast(c.frost?'Vẽ kem lên bánh nhé. Chạm Bắt kem lần nữa để dừng.':'Em có thể kéo dâu và nến rồi.')}
 function keepCake(){day.cake=structuredClone(D.cake);save();ding();show(heading('Anh nếm thử một tí thôi…','Bánh đã đặt trên bàn')+pair()+'<p>Ơ, sao em biết? Lau mũi giúp anh với!</p>'+route(11,'Về nhà')+route(23,'Ra hồ ngắm sao'),'','place');$('.pair .bear').classList.add('dab');$('.pair .bear').onclick=e=>{e.currentTarget.classList.remove('dab');$('.pair .bunny').classList.add('dab');$('article p').textContent='Giờ thì có hai đứa cùng dính kem. Huề nhé!';burst()}}
@@ -187,8 +187,9 @@ function credits(){
  show('<h2>Cảm ơn em vì đã khám phá thế giới của anh.</h2>'+animal()+'<p>Đã khám phá '+Math.round(day.visits.length/6*100)+'% thị trấn.</p><div id="ps"></div>'+btn('Giữ lại tấm thiệp','downloadCard(-1)')+btn('Xem sáu tấm ảnh','end()')+route(16,'Về thị trấn'),'','place')
  after(()=>{if(!$('#ps'))return;play($('.bear'),[{translate:'-60% 0'},{translate:'5% 0'},{}],780);$('#ps').innerHTML='<h2>Nhưng mới chỉ khám phá 1% tình yêu anh dành cho em.</h2><p>99% còn lại…<br>Cho anh dùng những ngày tháng sau này để chứng minh nhé!</p>'+pair(true)+(C.voice?yes('Nghe cuộc gọi','callLove()'):'');ding()},reduce?1:3300)
 }
-function dragStems(){all('.workshop .vase>div').forEach((s,i)=>{let start
+function dragStems(){all('.workshop [data-stem]').forEach((s,i)=>{let start
  s.onpointerdown=e=>{start=[e.clientX,e.clientY,draft.rot[i]||0,draft.y[i]||0];s.setPointerCapture(e.pointerId)}
- s.onpointermove=e=>{if(!start)return;draft.rot[i]=Math.max(-68,Math.min(68,start[2]+(e.clientX-start[0])*.5));draft.y[i]=Math.min(24,Math.max(-4,start[3]+(start[1]-e.clientY)*.4));s.style.rotate=draft.rot[i]+'deg';s.style.bottom=draft.y[i]+'%'}
+ s.onpointermove=e=>{if(!start)return;draft.rot[i]=Math.max(-68,Math.min(68,start[2]+(e.clientX-start[0])*.5));draft.y[i]=Math.min(24,Math.max(-4,start[3]+(start[1]-e.clientY)*.4));s.setAttribute('transform',poseStem(draft,i))}
  s.onpointerup=s.onpointercancel=()=>start=null
 })}
+

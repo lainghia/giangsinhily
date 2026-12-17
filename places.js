@@ -12,37 +12,24 @@ async function paintGift(cake,canvas){
  let c=canvas||$('.studio');if(!c)return;save();cake=cake||D.cake
  let f=sc===17,imgs=f?D.flowers.slice(-9):cake.items.map(a=>a.i)
  await Promise.all([...new Set(imgs.filter(i=>i<17))].map(async i=>{let img=stock[i]??=new Image();if(!img.src)img.src=i===16?deco(2):art('i'+i);await img.decode()}))
- if(!c.isConnected||(!f&&cake.items.some(a=>a.i<17&&!stock[a.i]?.naturalWidth)))return;let g=c.getContext('2d');g.fillStyle='#fff0e6';g.fillRect(0,0,720,760);g.textAlign='center';g.font='italic 48px Play';g.fillStyle='#8e3554';if(!canvas)g.fillText(B,360,85)
+ if(!c.isConnected||(!f&&cake.items.some(a=>a.i<17&&!stock[a.i]?.naturalWidth)))return;if(!f)return iceCake(c,cake,!canvas);let g=c.getContext('2d');g.fillStyle='#fff0e6';g.fillRect(0,0,720,760);g.textAlign='center';g.font='italic 48px Play';g.fillStyle='#8e3554';if(!canvas)g.fillText(B,360,85)
  if(f){
  g.fillStyle=D.paper||'#eb9fae';g.fill(new Path2D('M100 260 L620 260 L405 710 L315 710 Z'))
  imgs.forEach((i,k)=>{let a=k*2.4,r=Math.sqrt(k)*64;g.drawImage(stock[i],249+r*Math.cos(a),190+r*.67*Math.sin(a),218,218)})
  g.fillStyle=D.ribbon||'#a33155';g.fill(new Path2D('M360 540 Q170 400 220 580 Q280 630 360 540 Q550 400 500 580 Q440 630 360 540'))
- }else{
- let k=cake;g.fillStyle=k.color;g.shadowColor='#a5405d77';g.shadowOffsetY=28;g.shadowBlur=10;g.beginPath()
- if(k.shape>=4){
- for(let t of [-1,1]){g.beginPath();g.ellipse(360+t*(k.shape===4?172:106),218,70,k.shape===4?70:125,t*.22,0,7);g.fill();g.fillStyle='#fff4e6ac';g.fill();g.fillStyle=k.color}
- g.beginPath()
- }
- if(!k.shape||k.shape>=3)g.arc(360,390,245,0,7);else if(k.shape===1)g.roundRect(125,165,470,450,64);else{g.moveTo(360,660);g.bezierCurveTo(-180,260,230,40,360,244);g.bezierCurveTo(490,40,900,260,360,660)}
- g.fill();g.shadowColor='transparent'
- let shade=g.createLinearGradient(0,180,0,630);shade.addColorStop(0,'#ffffff69');shade.addColorStop(.5,'#ffffff09');shade.addColorStop(1,'#90264e55');g.fillStyle=shade;g.fill();g.strokeStyle='#fff7eac2';g.lineWidth=15;g.setLineDash([2,18]);g.lineCap='round';g.stroke();g.setLineDash([])
- if(k.shape===3){g.beginPath();g.arc(360,365,163,0,7);g.fillStyle='#fff2e6';g.shadowColor='#84254d66';g.shadowBlur=22;g.fill();g.shadowColor='transparent';g.stroke()}
- if(k.shape>=4){for(let t of [-1,1]){g.fillStyle='#5b3221';g.beginPath();g.arc(360+t*83,305,14,0,7);g.fill();g.fillStyle='#ff8b96';g.beginPath();g.ellipse(360+t*128,342,38,19,0,0,7);g.fill()}}
  
- for(let {i,x,y} of k.items){if(i===18){g.fillStyle='#fff9ed';g.beginPath();g.arc(x,y,14,0,7);g.fill()}else if(i===17){g.fillStyle='#d84b71';g.fillRect(x-10,y-36,20,82);if(!k.out){g.beginPath();g.ellipse(x,y-54,13,23,.18,0,7);g.fillStyle='#ffac35';g.fill()}}else g.drawImage(stock[i],x-48,y-48,96,96)}
- g.fillStyle='#692742';g.font='bold 36px N';g.fillText(k.note,360,405,355)
  }}
 function bakery(){
  D.cake??={color:'#ffaeca',shape:0,note:'Yêu em',items:[]};let k=D.cake
- wrap('Tiệm bánh của em',choice(['Tròn','Vuông','Trái tim','Hai tầng','Gấu','Thỏ'],'shapeCake')+'<input type="color" aria-label="Màu kem" value="'+k.color+'" oninput="D.cake.color=this.value;paintGift()"><canvas class="studio" width="720" height="760"></canvas><input maxlength="30" aria-label="Lời chúc" oninput="D.cake.note=this.value;paintGift()"><div>'+choice(['Dâu','Chocolate','Tim','Nến'],'addCake')+btn('Hoàn tác','D.cake.items.pop();paintGift()')+'</div>'+yes('Thổi nến','blow()')+btn('Lưu bánh','png()')+'<div id="party"></div>')
+ wrap('Tiệm bánh của em',choice(['Tròn','Vuông','Trái tim','Hai tầng','Gấu','Thỏ'],'shapeCake')+'<input type="color" aria-label="Màu kem" value="'+k.color+'" oninput="D.cake.color=this.value;paintGift()"><canvas class="studio torte" width="1440" height="1520"></canvas><input maxlength="30" aria-label="Lời chúc" oninput="D.cake.note=this.value;paintGift()"><div>'+choice(['Dâu','Chocolate','Tim','Nến'],'addCake')+btn('Hoàn tác','D.cake.items.pop();paintGift()')+'</div>'+yes('Thổi nến','blow()')+btn('Lưu bánh','png()')+'<div id="party"></div>')
  $('article input[maxlength]').value=k.note;let c=$('.studio'),drag
  function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.x)*720/r.width,(e.clientY-r.y)*760/r.height]}
  c.onpointerdown=e=>{let [x,y]=point(e);drag=[...k.items].reverse().find(a=>Math.hypot(x-a.x,y-a.y)<65);c.setPointerCapture(e.pointerId)}
- c.onpointermove=e=>{if(drag){let [x,y]=point(e);drag.x=Math.max(50,Math.min(670,x));drag.y=Math.max(150,Math.min(680,y));paintGift()}}
+ c.onpointermove=e=>{if(drag){let [x,y]=point(e);drag.x=Math.max(50,Math.min(670,x));drag.y=Math.max(152,Math.min(562,y));paintGift()}}
  c.onpointerup=c.onpointercancel=()=>drag=null;paintGift()
 }
 function shapeCake(i){D.cake.shape=i;paintGift()}
-function addCake(i){let k=D.cake,a=k.items.length*2.4;k.out=false;k.items.push({i:i+14,x:360+150*Math.sin(a),y:390-144*Math.cos(a)});paintGift()}
+function addCake(i){let k=D.cake,a=k.items.length*2.4;k.out=false;k.items.push({i:i+14,x:360+172*Math.sin(a),y:(i===3?307:353)-114*Math.cos(a)});paintGift()}
 function blow(){if(!D.cake.items.some(a=>a.i===17))return toast('Thêm nến vào bánh trước nhé');D.cake.out=true;paintGift();noise(.7);rain();$('#party').innerHTML=pair(true)+'<p>Ơ kìa, má thỏ dính kem rồi!</p>';$('.bunny').classList.add('cream');shard(5)}
 function shop(){
  wrap('Tủ đồ đôi',pair()+btn('Gấu','petId=0;shop()')+btn('Thỏ','petId=1;shop()')+'<p>Đang mặc cho '+(petId?'thỏ':'gấu')+'</p><div class="rack">'+wearNames.map((n,i)=>`<button class="${D.wear[petId].includes(i+4)?'selected':''}" onclick="dress(${i+4})">${icon(i+4)}${n}</button>`).join('')+'</div>'+btn('Cất đồ','D.wear[petId]=[];save();shop()'))
@@ -142,5 +129,6 @@ function walkMaze(v){let a=pathMaze(loc,v);if(a.length<2)return;loc=a[1];D.loc=l
  if(loc===120){D.loc=0;save();wrap('Tìm thấy anh rồi!',pair(true)+'<p>Dù có đi lạc bao nhiêu lần, anh vẫn muốn tìm đường về phía em.</p>'+route(26,'Đi lại')+route(4,'Ôm anh'));shard(0);return}renderMaze()
 }
 document.addEventListener('keydown',e=>{let i=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].indexOf(e.key);if(i>=0&&$('#maze')&&!modal.open){e.preventDefault();moveMaze(i)}})
+
 
 
