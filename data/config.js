@@ -13,6 +13,32 @@ const config={
   "music": "",
   "voice": "",
   "video": "",
+  "videos": [
+    {
+      "title": "Phim của hai đứa",
+      "src": "video/hoai.mp4",
+      "poster": "images/couple/film-1.webp",
+      "width": 910,
+      "height": 512,
+      "duration": "0:33"
+    },
+    {
+      "title": "Hai đứa ngốk",
+      "src": "video/hoai-2.mp4",
+      "poster": "images/couple/film-2.webp",
+      "width": 512,
+      "height": 910,
+      "duration": "0:18"
+    },
+    {
+      "title": "Cún nghịch ngợm",
+      "src": "video/hoai-3.mp4",
+      "poster": "images/couple/film-3.webp",
+      "width": 512,
+      "height": 910,
+      "duration": "0:10"
+    }
+  ],
   "memories": [
     {
       "src": "images/couple/memory-1.webp",

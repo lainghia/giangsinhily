@@ -8,3 +8,18 @@ nav{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));z-index:7;displa
 @media(max-width:680px){nav{left:43%;gap:1px;padding:3px 6px}.pin{padding:4px 5px;font-size:10px}.pin i{display:none}.mapTitle{top:13%}.zoom{flex-direction:row;right:50%;translate:50% 0;bottom:14%}.island .atlas{top:-4%}.seeds .token,.rack .token{width:48px}.seeds button,.rack button{font-size:12px}.beds{margin:26px auto}.brand{font-size:14px}.hero h1{font-size:32px}.place .btn{font-size:14px;padding:10px 13px;margin:4px}.goldFlower{bottom:-45px;right:0}.place .label{font-size:10px}.paths .btn{padding:8px 10px;font-size:13px}.place h1{font-size:32px}.place{position:relative}.island #land{width:min(105vw,75svh)}}
 @media(min-width:681px){.mapTitle{left:5%;top:18%}.mapTitle strong{font-size:36px}}
 
+
+/* A filmstrip of actual clips, tickets, and a native-ratio screen for each film. */
+.cinema-filmstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:min(100%,730px);margin:24px auto 14px;padding:11px 9px;background:linear-gradient(115deg,#271d30,#38273e);border-block:1px solid #efcaa98c;box-shadow:0 12px 34px #160a1f66}
+.movie-choice{display:flex;min-width:0;flex-direction:column;align-items:center;gap:6px;padding:6px 4px 10px;border:1px solid transparent;border-radius:5px;background:#f8e9df12;color:#fff1df;font:inherit;line-height:1.35;transition:border-color .2s,background .2s}
+.movie-choice[aria-pressed=true]{background:#f0d5c929;border-color:#ffe3b0;box-shadow:0 0 16px #ffd8a32e}
+.movie-poster{width:100%;aspect-ratio:4/5;display:grid;place-items:center;background:#110d17;border-radius:2px;overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.movie-poster img{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;display:block}
+.movie-title{font-weight:500;font-size:13px;overflow-wrap:anywhere}.movie-choice small{font-size:11px;color:#f2ceae}
+.cinema-ticket{color:#ffead1;margin:0;font-size:12px;line-height:1.6}
+.cinema-portrait{margin:20px auto 0}.cinema-portrait .portrait{width:67px;border-width:4px}
+.screen.movie-screen{box-sizing:border-box;width:min(100%,var(--movie-cap));margin:16px auto 14px;border-width:5px;border-radius:5px;box-shadow:0 0 0 1px #f5d9a66c,0 20px 60px #08030ab0}
+.movie-screen video{display:block;width:100%;height:auto;aspect-ratio:auto var(--movie-ratio);object-fit:contain;object-position:center;background:#000}
+.movie-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;margin:10px auto 0}.movie-controls .btn{padding:10px 14px}.movie-seat{font-size:13px}
+@media(max-width:600px){.cinema-filmstrip{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;gap:7px;padding:8px}.movie-title{font-size:12px}.movie-poster{aspect-ratio:4/5}.screen.movie-screen{border-width:3px}.movie-controls .btn{padding:9px 10px}}
+@supports not (height:1svh){.screen.movie-screen{width:min(100%,var(--movie-fallback,100%))}}

@@ -57,29 +57,54 @@ function catching(){
  let id=setInterval(()=>{let f=$('#fall');if(!f)return clearInterval(id);let b=document.createElement('button');b.innerHTML=obj(2,'');b.style.left=R()*82+'%';f.append(b);b.onclick=()=>{b.remove();$('#score').textContent=++n+' / 5';tone(540);if(n===5){clearInterval(id);f.innerHTML='';prize()}};after(()=>b.remove(),3200)},670);timers.push(id)
 }
 function ride(){wrap('Lên cao cùng anh','<div class="cabinRide">'+pair(true)+'</div><h2 id="skyline"></h2>'+route(18));play($('.cabinRide'),[{translate:'0 120px',scale:.5},{}],3100);after(()=>{$('#skyline').textContent='I LOVE YOU HOÀI';fireHeart();shard(1)},3100)}
-function cinema(){
- wrap('Rạp phim','<button class="portrait" onclick="go(31)">'+pic('images/couple/1.webp')+'</button><div class="ticketForm">'+[['Vé','Phim của hai đứa','Gấu gặp thỏ'],['Ghế đôi','A05','B09','C26'],['Ăn nhẹ','Bắp bơ','Chocolate'],['Nước','Trà sữa','Soda']].map(([n,...a])=>'<label>'+n+' <select>'+a.map(s=>'<option>'+s+'</option>').join('')+'</select></label>').join('')+'</div>'+yes('Vào rạp','screening()'))
+const cinemaFilms=()=>[...C.videos,{title:'Gấu gặp thỏ',poster:'images/couple/1.webp',duration:'Hoạt hình'}]
+let cinemaIndex=0,cinemaTicket=[0,0,0],movieDispose=null
+function movieSelect(i){
+ cinemaIndex=i
+ all('.movie-choice').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+ const status=$('#film-selected');if(status)status.textContent=cinemaFilms()[i].title
+ noise(.2)
 }
-function screening(){
- const a=all('.ticketForm select'),i=a[0].selectedIndex
- const content=i===1?'<div class="meetMovie">'+pair()+'</div>':'<video playsinline controls preload="metadata" aria-label="Phim của hai đứa" style="display:block;width:100%;max-height:56svh;aspect-ratio:910/512;object-fit:contain;background:black"></video>'
- wrap(a[0].value,'<div class="screen">'+content+'</div><p>'+a.slice(1).map(e=>e.value).join(' · ')+'</p>'+route(20,'Đổi vé'))
+function cinema(){
+ const films=cinemaFilms()
+ cinemaIndex=Math.max(0,Math.min(films.length-1,cinemaIndex))
+ wrap('Rạp phim của hai đứa',
+ '<div class="cinema-filmstrip" role="group" aria-label="Chọn phim">'+films.map((f,i)=>`<button type="button" class="movie-choice" aria-pressed="${i===cinemaIndex}" onclick="movieSelect(${i})"><span class="movie-poster"><img src="${f.poster}" alt="" loading="lazy" decoding="async" draggable="false"></span><span class="movie-title">${f.title}</span><small>${f.duration}</small></button>`).join('')+'</div>'+
+ '<div class="ticketForm"><p class="cinema-ticket">Vé của Hoài · <strong id="film-selected">'+films[cinemaIndex].title+'</strong></p>'+[['Ghế đôi','A05','B09','C26'],['Ăn nhẹ','Bắp bơ','Chocolate'],['Nước','Trà sữa','Soda']].map(([n,...a],j)=>'<label>'+n+' <select aria-label="'+n+'">'+a.map((s,k)=>'<option'+(k===cinemaTicket[j]?' selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'</div>'+yes('Vào rạp','screening()')+'<div class="cinema-portrait"><button class="portrait" aria-label="Bức tranh trong rạp" onclick="go(31)">'+pic('images/couple/1.webp')+'</button></div>')
+}
+function screening(i=cinemaIndex){
+ const films=cinemaFilms(),f=films[i];if(!f)return
+ const fields=all('.ticketForm select')
+ if(fields.length)cinemaTicket=fields.map(x=>x.selectedIndex)
+ if(movieDispose)movieDispose()
+ cinemaIndex=i
+ const isVideo=!!f.src
+ // The frame follows the file's native aspect ratio, constrained by viewport height.
+ const content=isVideo
+ ?`<div class="screen movie-screen" style="--movie-cap:${(f.width/f.height*66).toFixed(4)}svh;--movie-ratio:${f.width} / ${f.height}"><video playsinline webkit-playsinline controls preload="metadata" poster="${f.poster}" aria-label="${f.title}"></video></div>`
+ :'<div class="screen"><div class="meetMovie">'+pair()+'</div></div>'
+ const snacks=[['A05','B09','C26'],['Bắp bơ','Chocolate'],['Trà sữa','Soda']].map((a,j)=>a[cinemaTicket[j]]).join(' · ')
+ const controls='<div class="movie-controls">'+(i>0?btn('← Phim trước','screening('+(i-1)+')'):'')+route(20,'Đổi vé')+(i<films.length-1?btn('Phim sau →','screening('+(i+1)+')'):'')+'</div>'
+ wrap(f.title,content+'<p class="movie-seat">'+snacks+'</p>'+controls)
  $('#sky').style.filter='brightness(.18)'
- if(!i){
-  const v=$('.screen video')
-  let resume=false
+ if(isVideo){
+  const v=$('.movie-screen video')
+  let resume=false,disposed=false
   function restore(){if(resume&&!on)music(true);resume=false}
+  function dispose(){if(disposed)return;disposed=true;observer.disconnect();v.onplay=v.onpause=v.onended=v.onerror=null;v.pause();v.removeAttribute('src');v.load();restore();if(movieDispose===dispose)movieDispose=null}
+  const observer=new MutationObserver(()=>{if(!v.isConnected)dispose()})
+  movieDispose=dispose
+  observer.observe(main,{childList:true,subtree:true})
   v.onplay=()=>{if(on){resume=true;music(false)}}
+  v.onpause=restore
   v.onended=restore
   v.onerror=()=>{restore();toast('Phim chưa tải được. Em thử mở lại vé nhé.')}
-  v.src=C.video||'video/hoai.mp4'
+  v.src=f.src
   v.play().catch(()=>{if(v.isConnected&&!v.error)toast('Chạm nút phát để xem phim nhé.')})
-  const observer=new MutationObserver(()=>{if(!v.isConnected){observer.disconnect();v.pause();v.onerror=null;v.removeAttribute('src');v.load();restore()}})
-  observer.observe(main,{childList:true,subtree:true})
   return
  }
  if(on)lullaby()
- if(i===1){let p=$('.meetMovie');p.insertAdjacentHTML('beforeend','<p>Hồi ấy có một chú gấu đang đi một mình…</p>');after(()=>{p.style.backgroundImage='url('+bg(1)+')';$('.meetMovie p').textContent='Rồi một hôm, gấu gặp được thỏ.'},2600);after(()=>{p.style.backgroundImage='url('+bg(0)+')';$('.meetMovie .pair').classList.add('hug');$('.meetMovie p').textContent='Từ hôm đó, gấu có thêm một người để thương và để nhớ.';rain()},5500)}
+ let p=$('.meetMovie');p.insertAdjacentHTML('beforeend','<p>Hồi ấy có một chú gấu đang đi một mình…</p>');after(()=>{if(!p.isConnected)return;p.style.backgroundImage='url('+bg(1)+')';p.querySelector('p').textContent='Rồi một hôm, gấu gặp được thỏ.'},2600);after(()=>{if(!p.isConnected)return;p.style.backgroundImage='url('+bg(0)+')';p.querySelector('p').textContent='Từ hôm đó, gấu có thêm một người để thương và để nhớ.';p.querySelector('.pair').classList.add('hug');rain()},5500)
 }
 
 function oldLake(){
