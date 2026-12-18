@@ -10,7 +10,7 @@ nav{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));z-index:7;displa
 
 
 /* A filmstrip of actual clips, tickets, and a native-ratio screen for each film. */
-.cinema-filmstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:min(100%,730px);margin:24px auto 14px;padding:11px 9px;background:linear-gradient(115deg,#271d30,#38273e);border-block:1px solid #efcaa98c;box-shadow:0 12px 34px #160a1f66}
+.cinema-filmstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px;width:min(100%,730px);margin:24px auto 14px;padding:11px 9px;background:linear-gradient(115deg,#271d30,#38273e);border-block:1px solid #efcaa98c;box-shadow:0 12px 34px #160a1f66}
 .movie-choice{display:flex;min-width:0;flex-direction:column;align-items:center;gap:6px;padding:6px 4px 10px;border:1px solid transparent;border-radius:5px;background:#f8e9df12;color:#fff1df;font:inherit;line-height:1.35;transition:border-color .2s,background .2s}
 .movie-choice[aria-pressed=true]{background:#f0d5c929;border-color:#ffe3b0;box-shadow:0 0 16px #ffd8a32e}
 .movie-poster{width:100%;aspect-ratio:4/5;display:grid;place-items:center;background:#110d17;border-radius:2px;overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
@@ -23,3 +23,5 @@ nav{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));z-index:7;displa
 .movie-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;margin:10px auto 35px}.movie-controls .btn{padding:10px 14px}.movie-seat{font-size:13px}
 @media(max-width:600px){.cinema-filmstrip{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;gap:7px;padding:8px}.movie-title{font-size:12px}.movie-poster{aspect-ratio:4/5}.screen.movie-screen{border-width:3px}.movie-controls .btn{padding:9px 10px}}
 @supports not (height:1svh){.screen.movie-screen{width:min(100%,var(--movie-fallback,100%))}}
+
+@media(max-width:600px){.cinema-filmstrip .movie-choice:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 3.5px);justify-self:center}}

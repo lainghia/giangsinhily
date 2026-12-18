@@ -37,6 +37,14 @@ const config={
       "width": 512,
       "height": 910,
       "duration": "0:10"
+    },
+    {
+      "title": "Một tấm ảnh của hai đứa",
+      "src": "video/hoai-4.mp4",
+      "poster": "images/couple/film-4.webp",
+      "width": 512,
+      "height": 910,
+      "duration": "0:28"
     }
   ],
   "memories": [
