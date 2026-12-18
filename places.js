@@ -81,7 +81,7 @@ function screening(i=cinemaIndex){
  const isVideo=!!f.src
  // The frame follows the file's native aspect ratio, constrained by viewport height.
  const content=isVideo
- ?`<div class="screen movie-screen" style="--movie-cap:${(f.width/f.height*66).toFixed(4)}svh;--movie-ratio:${f.width} / ${f.height}"><video playsinline webkit-playsinline controls preload="metadata" poster="${f.poster}" aria-label="${f.title}"></video></div>`
+ ?`<div class="screen movie-screen" style="--movie-cap:${(f.width/f.height*59).toFixed(4)}svh;--movie-fallback:${(f.width/f.height*59).toFixed(4)}vh;--movie-ratio:${f.width} / ${f.height}"><video playsinline webkit-playsinline controls preload="metadata" poster="${f.poster}" aria-label="${f.title}"></video></div>`
  :'<div class="screen"><div class="meetMovie">'+pair()+'</div></div>'
  const snacks=[['A05','B09','C26'],['Bắp bơ','Chocolate'],['Trà sữa','Soda']].map((a,j)=>a[cinemaTicket[j]]).join(' · ')
  const controls='<div class="movie-controls">'+(i>0?btn('← Phim trước','screening('+(i-1)+')'):'')+route(20,'Đổi vé')+(i<films.length-1?btn('Phim sau →','screening('+(i+1)+')'):'')+'</div>'
